@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    
+      <title>
+        Azure_devops_and_terraform ::
+        Hello Friend — A simple theme for Hugo
+      </title>
+    
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta
+  name="description"
+  content="Azure devops Terraform
+Terraform DevOps getting started. This Guide will demonstrate a basic setup for executing Terraform code from Azure DevOps.
+In this document we use the Terraform extension created and maintained by Charles Zipp (https://marketplace.visualstudio.com/items?itemName=charleszipp.azure-pipelines-tasks-terraform).
+The basic comments.
+ Build pipeline for tracking the changes Release pipeline for applying the Terraform code. Backend configuration. (AzureRM) Service Connections (authenticate with Azure) Development Tips (validate, plan or even apply on your local system)  Service connections Service connections are used to authenticate against third party platforms."
+/>
+<meta
+  name="keywords"
+  content=""
+/>
+<meta name="robots" content="noodp" />
+<link rel="canonical" href="http://example.org/posts/azure_devops_and_terraform/" />
+
+
+
+
+
+<link rel="stylesheet" href="http://example.org/assets/style.css" />
+
+<link rel="stylesheet" href="http://example.org/style.css" />
+
+
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="144x144"
+  href="http://example.org/img/apple-touch-icon-144-precomposed.png"
+/>
+<link rel="shortcut icon" href="http://example.org/img/favicon.png" />
+
+
+<link href="http://example.org/assets/fonts/Inter-Italic.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
+<link href="http://example.org/assets/fonts/Inter-Regular.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
+<link href="http://example.org/assets/fonts/Inter-Medium.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
+<link href="http://example.org/assets/fonts/Inter-MediumItalic.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
+<link href="http://example.org/assets/fonts/Inter-Bold.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
+<link href="http://example.org/assets/fonts/Inter-BoldItalic.woff2" rel="preload" type="font/woff2" as="font" crossorigin="">
+
+
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Azure_devops_and_terraform"/>
+<meta name="twitter:description" content="Azure devops Terraform
+Terraform DevOps getting started. This Guide will demonstrate a basic setup for executing Terraform code from Azure DevOps.
+In this document we use the Terraform extension created and maintained by Charles Zipp (https://marketplace.visualstudio.com/items?itemName=charleszipp.azure-pipelines-tasks-terraform).
+The basic comments.
+ Build pipeline for tracking the changes Release pipeline for applying the Terraform code. Backend configuration. (AzureRM) Service Connections (authenticate with Azure) Development Tips (validate, plan or even apply on your local system)  Service connections Service connections are used to authenticate against third party platforms."/>
+
+
+
+<meta property="og:title" content="Azure_devops_and_terraform" />
+<meta property="og:description" content="Azure devops Terraform
+Terraform DevOps getting started. This Guide will demonstrate a basic setup for executing Terraform code from Azure DevOps.
+In this document we use the Terraform extension created and maintained by Charles Zipp (https://marketplace.visualstudio.com/items?itemName=charleszipp.azure-pipelines-tasks-terraform).
+The basic comments.
+ Build pipeline for tracking the changes Release pipeline for applying the Terraform code. Backend configuration. (AzureRM) Service Connections (authenticate with Azure) Development Tips (validate, plan or even apply on your local system)  Service connections Service connections are used to authenticate against third party platforms." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="http://example.org/posts/azure_devops_and_terraform/" />
+<meta property="article:published_time" content="2022-01-28T15:42:51+01:00" />
+<meta property="article:modified_time" content="2022-01-28T15:42:51+01:00" /><meta property="og:site_name" content="Hello Friend" />
+
+
+
+
+
+
+  </head>
+  <body class="dark-theme">
+    <div class="container">
+      <header class="header">
+  <span class="header__inner">
+    <a
+  href="/"
+  class="logo"
+  style="text-decoration: none;"
+>
+  
+    <span class="logo__mark"><svg xmlns="http://www.w3.org/2000/svg" class="greater-icon" viewBox="0 0 44 44">
+  <path fill="none" d="M15 8l14.729 14.382L15 35.367" />
+</svg>
+</span>
+    <span class="logo__text"
+      >$hello world</span
+    >
+    <span class="logo__cursor"></span>
+  
+</a>
+
+    <span class="header__right">
+      
+        <nav class="menu">
+  <ul class="menu__inner menu__inner--desktop">
+    
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+        
+          <li><a href="/showcase">Showcase</a></li>
+        
+      
+    
+  </ul>
+
+  <ul class="menu__inner menu__inner--mobile">
+    
+      
+        <li><a href="/about">About</a></li>
+      
+    
+      
+        <li><a href="/showcase">Showcase</a></li>
+      
+    
+  </ul>
+</nav>
+
+        <span class="menu-trigger">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M0 0h24v24H0z" fill="none" />
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+          </svg>
+        </span>
+      
+      <span class="theme-toggle">
+        <svg
+  class="theme-toggler"
+  width="24"
+  height="24"
+  viewBox="0 0 48 48"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M22 41C32.4934 41 41 32.4934 41 22C41 11.5066 32.4934 3 22
+  3C11.5066 3 3 11.5066 3 22C3 32.4934 11.5066 41 22 41ZM7 22C7
+  13.7157 13.7157 7 22 7V37C13.7157 37 7 30.2843 7 22Z"
+  />
+</svg>
+
+      </span>
+    </span>
+  </span>
+</header>
+
+
+      <div class="content">
+        
+  
+  
+
+  <div class="post">
+    <h1 class="post-title">Azure_devops_and_terraform</h1>
+    <div class="post-meta">
+      
+        <span class="post-date">
+          2022-01-28
+        </span>
+
+        
+          
+        
+      
+
+      
+
+
+      
+    </div>
+
+    
+
+    
+
+    <div class="post-content">
+      
+      <p>Azure devops Terraform</p>
+<p>Terraform DevOps getting started.    This Guide will demonstrate a basic setup for executing Terraform code from Azure DevOps.</p>
+<p>In this document we use the Terraform extension created and maintained by Charles Zipp (<a href="https://marketplace.visualstudio.com/items?itemName=charleszipp.azure-pipelines-tasks-terraform">https://marketplace.visualstudio.com/items?itemName=charleszipp.azure-pipelines-tasks-terraform</a>).</p>
+<p>The basic comments.</p>
+<ul>
+<li>Build pipeline for tracking the changes</li>
+<li>Release pipeline for applying the Terraform code.</li>
+<li>Backend configuration. (AzureRM)</li>
+<li>Service Connections (authenticate with Azure)</li>
+<li>Development Tips (validate, plan or even apply on your local system)</li>
+</ul>
+<h1 id="service-connections">Service connections</h1>
+<p>Service connections are used to authenticate against third party platforms. In this document, I only describe the connections to Azure.
+In the context of this document, we can have one or two connections.
+The first connection is used to make a connection to the Azure subscription holding the State file. This Service principle in this Service connection needs to have sufficient rights on the storage account holding the State file.</p>
+<p>The second connection is used to deploy the resources defined in the Terraform files. Of course, the Service Principle configured in this Service connection should have sufficient rights for the deployment.</p>
+<h1 id="build-pipeline">Build pipeline</h1>
+<p>In the build pipeline we will do the following actions.</p>
+<ul>
+<li>Install Terraform</li>
+<li>Make a connection to Terraform cloud.</li>
+<li>Terraform init to initialize the backend</li>
+<li>Terraform validate</li>
+<li>Terraform plan.</li>
+<li>Create an artifact to store the current code.</li>
+</ul>
+<h3 id="install-terraform">Install Terraform</h3>
+<p>Before we can use Terraform on the agent node we need to install is. Can simply be done using the following task:</p>
+<pre><code>- task: TerraformInstaller@0
+
+inputs:
+
+terraformVersion: &quot;1.0.9&quot;
+</code></pre><p>![[Pasted image 20220124111500.png]]</p>
+<p>You can specify the version you want to use or choose to always use the latest versions.
+Please make sure that you use the same versions between the build and release pipelines.</p>
+<h3 id="make-a-connection-with-terraform-cloud">Make a connection with Terraform cloud.</h3>
+<p>If your state files are still managed within Terraform cloud or not, at this moment we still need to validate against Terraform for loading the Terraform modules from the private registry.
+How to validate with Terraform cloud can be found here: <a href="https://www.terraform.io/cli/config/config-file">link</a>
+Because the DevOps agent that I use runs on Linux, we need to create a terraformrc file, including a private token. Which can be created <a href="https://app.terraform.io/app/settings/tokens">here </a>
+Because this token provides you with access to your account in Terraform cloud without MFA you should handle with care.
+To use the token in the pipelines, you need to create a pipeline <a href="https://docs.microsoft.com/en-us/azure/devops/pipelines/process/variables?view=azure-devops&amp;tabs=yaml%2Cbatch">variable</a> or a <a href="https://docs.microsoft.com/en-us/azure/devops/pipelines/library/variable-groups?view=azure-devops&amp;tabs=yaml">variable group</a>, and choose to make it secret. 
+In my case I created a variable group and the name for this particular variable is tfToken.
+Use this little snippet of code to authenticate with Terraform cloud.</p>
+<pre><code>    - task: CmdLine@2
+      displayName: Set auth token tfe
+      inputs:
+        script: |
+          echo 'credentials &quot;app.terraform.io&quot; {' &gt;&gt; ~/.terraformrc
+          echo &quot;token = \&quot;$(tfToken)\&quot;&quot; &gt;&gt; ~/.terraformrc
+          echo '}' &gt;&gt; ~/.terraformrc
+          cat ~/.terraformrc
+</code></pre><h3 id="terraform-init">Terraform init</h3>
+<p><a href="https://www.terraform.io/cli/commands/init">Terraform init </a> make a connection to the Azure Storage account or whatever place where you store the state file. It also downloaded the providers and modules that are defined in your code.</p>
+<pre><code>    - task: TerraformCLI@0
+      displayName: Terraform init
+      inputs:
+        command: 'init'
+        workingDirectory: './terraform'
+        commandOptions: '-upgrade'
+        backendType: 'azurerm'
+        backendServiceArm: 'az-$(azEnvironment)'
+        backendAzureRmResourceGroupName: 'rg-iss-$(azEnvironment)-tf-statefiles'
+        backendAzureRmStorageAccountName: 'saiss$(azEnvironment)tfstates'
+        backendAzureRmContainerName: 'aks-ftp'
+        backendAzureRmKey: 'aks-ftp-$(azEnvironment).tfstate'
+        allowTelemetryCollection: false
+</code></pre><p>An explanation of the input fields:</p>
+<p>Command =  The Terraform command that will be executed, in this case init.
+<strong>workingDirectory</strong> =  the folder in your project where the Terraform files are stored.
+<strong>commandOptions</strong> = Most Terraform commands allow extra option. In this case we added <code>-upgrade</code>. Upgrade all previously-selected plugins to the newest version that complies with the configuration&rsquo;s version constraints. This will cause Terraform to ignore any selections recorded in the dependency lock file, and to take the newest available version matching the configured version constraints
+<strong>backendType</strong> =  Specifies the back-end type which stores the state file. In our case &lsquo;azurerm&rsquo;
+<strong>backendServiceArm</strong> =  the Service connection we what to use. This Service connection needs to have access to the state file. (tip: it allowed to use a variable, as I did in the example. This allowed me to have identical pipeline yamls for different environments.
+)
+<strong>backendAzureRmResourceGroupName</strong> The resourece group of the Storage account 
+<strong>backendAzureRmStorageAccountName</strong> The name of the storage account
+<strong>backendAzureRmContainerName</strong> (optional) The name of the blob container which holds the State file.
+<strong>backendAzureRmKey</strong> The name of the statefile
+<strong>allowTelemetryCollection</strong> = Bool for sending telemetry to the creator of the Terraform extension.
+Of course</p>
+<h3 id="terraform-validate">Terraform validate.</h3>
+<p>(optional) You can validate the Terraform configuration before running planning it. Not really needed, but possible.</p>
+<pre><code>    - task: TerraformCLI@0
+      displayName: Terraform validate
+      inputs:
+       command: 'validate'
+       workingDirectory: './terraform'
+       allowTelemetryCollection: false
+</code></pre><!-- raw HTML omitted -->
+<h3 id="terraform-plan">Terraform plan</h3>
+<p>This step is quite important. This allows you to get feedback on what your Terraform script will actually do.</p>
+<pre><code>
+    - task: TerraformCLI@0
+      displayName: Terraform plan
+      inputs:
+        command: 'plan'
+        workingDirectory: './terraform'
+        environmentServiceName: 'az-$(azEnvironment)'
+        commandOptions: '-var-file=&quot;./$(azEnvironment).tfvars'
+        publishPlanResults: 'planResult'
+        allowTelemetryCollection: false
+
+</code></pre><p>As you can see, the most if the arguments speak for them self.
+But&hellip; int he commandOption I specified a *.tfvars file. This file hold the values for some Terraform variables in this project. I used a pipeline variable to make sure I select the right tfvar file during planning.
+Relatively new is the <code>publishPlanResults</code> parameter. The name to give the published plan. If provided, the plan will be published and made available on the Terraform Plan view/tab.
+This has the benefits you because you don&rsquo;t have to open the pipeline run and scroll all the way though the generated feedback.</p>
+<h3 id="create-an-artifact-to-store-the-code">Create an artifact to store the code.</h3>
+<p>There are multi-ways to deploy your code using DevOps. I like to use a pipeline artifact.
+At the end of the pipeline, when all previous steps were successfully completed, the pipelines creates an artifact.
+This artifact is linked to this specific build and will be used in the release pipeline. To be clear, a pipeline artifact is basically an archive file containing the code of the git repository, which we use to start the pipeline to begin with. By using an artifact we are 100% sure that we use the same Terraform files in the release pipeline as we did during planning.</p>
+<p>We have two steps, one copy the items into an artifact, two publish the artifact.</p>
+<pre><code>    - task: CopyFiles@2
+      displayName: &quot;Copy files to artifact&quot;
+      inputs:
+        SourceFolder: './'
+        Contents: | 
+          **
+          !.git/**/*
+          !terraform/.terraform/**/*
+          !old/**/*
+          !docker/**/*
+        TargetFolder: '$(Build.ArtifactStagingDirectory)'
+    
+</code></pre><p>Most of the parameters are self-explanatory.
+In the example above, I&rsquo;m only interested in the Terraform files. So with the content filter I e following folders that are not related the Terraform. Docker, old and git.
+<strong>Important,</strong> I also excluded the .terraform folder. This hidden folder is created during the init process and it&rsquo;s not recommended to ship this folder to other clients, in this case the release pipelines.
+Also, always exclude git, this only slows down the build and deployment progress.</p>
+<pre><code>    - task: PublishBuildArtifacts@1
+      displayName: &quot;Publish artifact&quot;
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'ftp'
+        publishLocation: 'Container'
+</code></pre><p>This publishes the artifact in the pipe line and give it a name. In the release pipeline we will refer to the name set here.</p>
+<h1 id="release-pipeline">Release pipeline</h1>
+<p>With the release pipeline we actual deploy the code to the Azure environment.</p>
+<p>In short we run the following tasks after the pipeline is triggered and the Artifact is extracted.</p>
+<ul>
+<li>Authenticate with Terraform cloud, same reason and script as in the build pipeline.</li>
+<li>Install Terraform, same reason as in the build pipeline.</li>
+<li>Terraform init, same reason as in the build pipeline</li>
+<li>Terraform apply</li>
+</ul>
+<p>In contrast tot he build pipeline we need to configure all the task setting in de gui, but all the task parameter of a task stay the same.
+Meaning we only need to discuss the following differences.</p>
+<ul>
+<li>Use / extract the artifact</li>
+<li>Workdirectory</li>
+<li>Terraform Apply</li>
+</ul>
+<h3 id="usage-of-the-artifact">Usage of the artifact</h3>
+<p>In the build pipeline we created an artifact and we published it, meaning it&rsquo;s attached to the build pipeline.
+In the release pipeline we can use it with the following steps.</p>
+<ul>
+<li>create a new pipeline</li>
+<li>Add the artifact <a href="https://docs.microsoft.com/en-us/azure/devops/pipelines/release/?view=azure-devops">Link</a> from the source &ldquo;build&rdquo;</li>
+<li>select the right project and build pipeline</li>
+<li>For now choose &ldquo;Latest&rdquo; for the default version.
+![[Pasted image 20220126093417.png]]</li>
+</ul>
+<h3 id="working-directory">working directory</h3>
+<p>In the build pipeline we set the working directory to the directory specified in the GIT directory.
+In the release pipeline we need to specify the location in the artifact.
+This can be done by using a default variable called <code>$(System.DefaultWorkingDirectory)</code>
+followed with the Source alias.
+From that path select the location of the Terraform files. This can also be done using the browse button at the end of the field.</p>
+<h3 id="terraform-init-1">Terraform init</h3>
+<p>After selecting the right working directory, set the following
+In the Command Options set <code>-no-color</code> to enhance the readability of the pipeline output.</p>
+<p>Backend Type to AzureRM
+and for the Azure backend configuration settings use the same values as in the build pipeline.</p>
+<h3 id="terraform-apply">Terraform apply</h3>
+<p>Create another task now for the Terraform apply.</p>
+<p>Set up the working directory, probably the same as in the init task.
+For the command options</p>
+<p><code>-no-color</code> to enhance the readability of the pipeline output.
+<code>-var-file={path}/file.tfvars</code> if you make use of a tfvars file, set it up here.
+On the providers section, select the right service connection, this should be the connection that points to the Azure subscription in which the resources should be created. This is most likely the same as in Terraform Plan, that you have configured on the Build pipeline.
+By default terraform is setup to -auto-approve.</p>
+
+    </div>
+    
+
+    
+      
+    
+  </div>
+
+      </div>
+
+      
+        <footer class="footer">
+  <div class="footer__inner">
+    
+      <a
+  href="/"
+  class="logo"
+  style="text-decoration: none;"
+>
+  
+    <span class="logo__mark"><svg xmlns="http://www.w3.org/2000/svg" class="greater-icon" viewBox="0 0 44 44">
+  <path fill="none" d="M15 8l14.729 14.382L15 35.367" />
+</svg>
+</span>
+    <span class="logo__text"
+      >$hello world</span
+    >
+    <span class="logo__cursor"></span>
+  
+</a>
+
+      <div class="copyright">
+        <span
+          >© 2022 Powered by
+          <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></span
+        >
+        <span
+          >Theme created by
+          <a href="https://twitter.com/panr" target="_blank" rel="noopener">panr</a></span
+        >
+      </div>
+    
+  </div>
+</footer>
+
+<script src="http://example.org/assets/main.js"></script>
+<script src="http://example.org/assets/prism.js"></script>
+
+
+      
+    </div>
+
+    
+  </body>
+</html>

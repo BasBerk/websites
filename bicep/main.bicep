@@ -1,23 +1,19 @@
+targetScope='subscription'
 
 
-module resourcegroup 'module/resourcegroup/main.bicep' = {
-  name: 'rgName'
-  params:{
-    location: location
-    application: 'websitetest'
-    scope: subscription()
-  }
+param resourceGroupName string = 'rg-websites'
+param resourceGroupLocation string = 'WestEurope'
+
+
+resource newRG 'Microsoft.Resources/resourceGroups@2021-01-01' = {
+  name: resourceGroupName
+  location: resourceGroupLocation
 }
 
-param saName string = 'saunderctrlwebsite'
-param location string  = 'WestEurope'
-param saSku string = 'Standard_LRS'
-
-resource storageAccountWebsite 'Microsoft.Storage/storageAccounts@2021-06-01' = {
-  name: saName
-  location: rgSa.location
-  sku: saSku
-  kind: 'StorageV2'
-  scope: resourcegroup(resourcegroup)
-
+module saWebsite 'module/resourcegroup/storageAccount.bicep' = {
+  name: 'StorageAccount'
+  params:{
+    location: resourceGroupLocation
+  }
+  scope: newRG
 }
