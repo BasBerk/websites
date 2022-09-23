@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Home on brain dump</title>
+    <link>https://blue-field-08ffcf303.1.azurestaticapps.net/</link>
+    <description>Recent content in Home on brain dump</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 25 Jan 2021 00:00:00 +0000</lastBuildDate><atom:link href="https://blue-field-08ffcf303.1.azurestaticapps.net/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>
