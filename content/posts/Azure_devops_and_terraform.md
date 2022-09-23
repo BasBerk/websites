@@ -1,7 +1,7 @@
 ---
 title: "Azure_devops_and_terraform"
 date: 2022-01-28T15:42:51+01:00
-draft: true
+draft: false
 ---
 
 Azure devops Terraform 
