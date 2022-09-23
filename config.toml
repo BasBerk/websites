@@ -6,8 +6,8 @@ theme = "hellofriend"
 
 [languages]
   [languages.en]
-    title = "Hello Friend"
-    subtitle = "A simple theme for Hugo"
+    title = "brain dump"
+    subtitle = "One Big Brain Fart"
     keywords = ""
     copyright = ""
     menuMore = "Show more"
