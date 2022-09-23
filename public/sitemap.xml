@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://blue-field-08ffcf303.1.azurestaticapps.net/page/contact/</loc>
+    <lastmod>2022-09-23T23:10:33+02:00</lastmod>
+  </url><url>
+    <loc>https://blue-field-08ffcf303.1.azurestaticapps.net/page/</loc>
+    <lastmod>2022-09-23T23:10:33+02:00</lastmod>
+  </url><url>
+    <loc>https://blue-field-08ffcf303.1.azurestaticapps.net/page/about/</loc>
+    <lastmod>2022-09-23T23:08:39+02:00</lastmod>
+  </url><url>
     <loc>https://blue-field-08ffcf303.1.azurestaticapps.net/posts/</loc>
     <lastmod>2022-09-23T22:16:59+02:00</lastmod>
   </url><url>
@@ -20,7 +29,11 @@
     <loc>https://blue-field-08ffcf303.1.azurestaticapps.net/</loc>
     <lastmod>2021-01-25T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>https://blue-field-08ffcf303.1.azurestaticapps.net/archives/</loc>
+  </url><url>
     <loc>https://blue-field-08ffcf303.1.azurestaticapps.net/categories/</loc>
+  </url><url>
+    <loc>https://blue-field-08ffcf303.1.azurestaticapps.net/search/</loc>
   </url><url>
     <loc>https://blue-field-08ffcf303.1.azurestaticapps.net/tags/</loc>
   </url>

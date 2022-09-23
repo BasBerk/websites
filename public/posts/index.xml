@@ -6,6 +6,7 @@
     <description>Recent content in Posts on brain dump</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
+    <copyright>Please use it</copyright>
     <lastBuildDate>Fri, 23 Sep 2022 22:16:59 +0200</lastBuildDate><atom:link href="https://blue-field-08ffcf303.1.azurestaticapps.net/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Testpost2</title>
@@ -22,9 +23,9 @@
       <pubDate>Fri, 23 Sep 2022 22:16:58 +0200</pubDate>
       
       <guid>https://blue-field-08ffcf303.1.azurestaticapps.net/posts/testpost/</guid>
-      <description> h1 bla bla 2 h1 A bit of test tekst
+      <description> h1 bla bla 2 h3 omdat het kan h1 A bit of test tekst
 bla bla 2 citation
-get-childitem -name </description>
+get-childitem -name h3 omdat het kan </description>
     </item>
     
     <item>
