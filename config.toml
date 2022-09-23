@@ -3,13 +3,20 @@ languageCode = "en-us"
 title = "BasB"
 theme = "PaperMod"
 
+[outputs]
+home = [ "HTML", "RSS", "JSON" ]
+
+[params]
+ShowReadingTime = true
+ShowCodeCopyButtons = true
+
 
 [languages]
   [languages.en]
     title = "brain dump"
     subtitle = "One Big Brain Fart"
     keywords = ""
-    copyright = ""
+    copyright = "Please use it"
     menuMore = "Show more"
     writtenBy = "Written by"
     readMore = "Read more"
@@ -20,20 +27,22 @@ theme = "PaperMod"
     dateFormatSingle = "2006-01-02"
     dateFormatList = "2006-01-02"
 
-    [languages.en.params.logo]
-      logoText = "$hello world"
-      logoHomeLink = "/"
-    # or
-    #
-    # path = "/img/your-example-logo.svg"
-    # alt = "Your example logo alt text"
+
 
     [languages.en.menu]
       [[languages.en.menu.main]]
+        identifier = "search"
+        name = "search"
+        url = "search"
+       [[languages.en.menu.main]]
+        identifier = "archives"
+        name = "archives"
+        url = "archives"
+      [[languages.en.menu.main]]
         identifier = "about"
         name = "About"
-        url = "/posts/about"
+        url = "page/about"
       [[languages.en.menu.main]]
-        identifier = "showcase"
-        name = "Showcase"
-        url = "/showcase"
+        identifier = "Contact"
+        name = "Contact"
+        url = "page/contact"
