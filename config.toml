@@ -1,7 +1,7 @@
 baseURL = "https://blue-field-08ffcf303.1.azurestaticapps.net/"
 languageCode = "en-us"
 title = "BasB"
-theme = "hellofriend"
+theme = "PaperMod"
 
 
 [languages]
