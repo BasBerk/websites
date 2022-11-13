@@ -1,7 +1,7 @@
 baseURL = "https://blue-field-08ffcf303.1.azurestaticapps.net/"
 languageCode = "en-us"
 title = "BasB"
-theme = "PaperMod"
+theme = "hugo-theme-stack"
 
 [outputs]
 home = [ "HTML", "RSS", "JSON" ]
