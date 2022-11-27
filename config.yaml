@@ -187,12 +187,7 @@ params:
 ### Custom menu
 ### See https://docs.stack.jimmycai.com/configuration/custom-menu.html
 ### To remove about, archive and search page menu item, remove `menu` field from their FrontMatter
-menu:
-    main: 
-        main: hugo-theme-stack
-        weight: -90
-        params:
-            icon: home
+menu: []
 
     social:
         - identifier: github
