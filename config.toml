@@ -1,6 +1,6 @@
 baseURL = "https://blue-field-08ffcf303.1.azurestaticapps.net/"
 languageCode = "en-us"
-title = "BasB"
+title = "BasBerkh"
 theme = "hugo-theme-stack"
 
 [outputs]
