@@ -1,9 +1,8 @@
-+++
-title = "Home"
-date = "2021-01-25"
-author = "Bas"
-+++
-
-# Hi there
-
-
+---
+menu:
+    main:
+        name: Home
+        weight: -100
+        params:
+            icon: home
+---
