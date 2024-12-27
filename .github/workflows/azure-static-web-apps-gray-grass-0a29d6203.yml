@@ -24,6 +24,8 @@ jobs:
           wget https://github.com/gohugoio/hugo/releases/download/v0.140.1/hugo_extended_0.140.1_Linux-64bit.tar.gz
           tar -xzf hugo_extended_0.140.1_Linux-64bit.tar.gz
           sudo mv hugo /usr/local/bin/hugo
+      - name: Build Site
+        run: hugo --minify
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
