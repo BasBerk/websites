@@ -1,3 +1,6 @@
 [submodule "themes/hugo-theme-stack"]
 	path = themes/hugo-theme-stack
 	url = https://github.com/CaiJimmy/hugo-theme-stack/
+[submodule "under-ctrl/themes/hugo-curious"]
+	path = under-ctrl/themes/hugo-curious
+	url = https://github.com/vietanhdev/hugo-curious
