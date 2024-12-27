@@ -1,0 +1,10 @@
+
+[en]
+  title = "Under CTRL"
+  LanguageName = "English"
+  weight = 1
+
+[nl]
+  title = "Under CTRL"
+  LanguageName = "Dutch"
+  weight = 2
