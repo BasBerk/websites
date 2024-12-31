@@ -1,5 +1,5 @@
 ---
-title: "Use SSH-keys for GIT authentication"
+title: "SSH Key Authentication for Git Repository Management: Implementation Guide"
 thumbnail: "/notes/use-ssh-keys-for-git-authentication/thumbnail.jpeg"
 discussionId: "/notes/use-ssh-keys-for-git-authentication/"
 date: 2024-09-10
@@ -11,7 +11,7 @@ categories: ["GIT"]
 tags: ["Devops", "Azure DevOps", "GIT"]
 description: "Working with GIT repository across multiple organizations? Read more about how to authenticate to your repositories using SSH keys."
 ---
-Hi devs! Are you working with different Git repos spread across Azure DevOps and GitHub? Then I've got a super handy tip for you! Let's say goodbye to password hassles and switch to SSH keys.
+Are you working with different Git repos spread across Azure DevOps and GitHub? Then I've got a super handy tip for you! Let's say goodbye to password hassles and switch to SSH keys.
 
 * **Why SSH Keys?**
 SSH keys make life so much easier. No more trouble with remembering passwords or expired tokens. Set it up once, and you're good to go!

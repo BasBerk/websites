@@ -13,7 +13,7 @@ description: "Working with GIT repository across multiple organizations? Read mo
 ---
 # Git Authenticatie met SSH keys voor Meerdere Repositories
 
-Hoi developers! Werk je met verschillende Git repositories verspreid over Azure DevOps en GitHub? Dan heb ik een super handige tip voor je! Laten we afscheid nemen van wachtwoord-gedoe en overschakelen naar SSH keys.
+Werk je met verschillende Git repositories verspreid over Azure DevOps en GitHub? Dan heb ik een super handige tip voor je! Laten we afscheid nemen van wachtwoord-gedoe en overschakelen naar SSH keys.
 
 * **Waarom SSH Keys?**
 SSH keys maken het leven zoveel makkelijker. Geen gedoe meer met het onthouden van wachtwoorden of verlopen tokens. Eenmalig instellen en je bent klaar!
