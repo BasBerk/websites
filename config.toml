@@ -64,7 +64,7 @@ numberOfTagsShown = 8 # Applies for all other default & custom taxonomies. e.g c
 fallBackOgImage = "images/thumbnail.jpg" 
 
 # directory(s) where your articles are located
-mainSections = ["posts"] # see config details here https://gohugo.io/functions/where/#mainsections
+mainSections = ["posts", "notes"] # see config details here https://gohugo.io/functions/where/#mainsections
 
 # center logo on navbar
 centerLogo = false # Set to "true" for centering or "false" for left aligned.
@@ -118,7 +118,7 @@ contactFormSubmitUrl = "https://formspree.io/xaypalea"
 
 # Cookie Consent
 showCookieConsent = true
-privacyPolicyPage = "https://aicurious.io/privacy-policy/"
+privacyPolicyPage = "https://under-ctrl.com/privacy-policy/"
 
 [related]
   includeNewer = true
@@ -133,6 +133,9 @@ privacyPolicyPage = "https://aicurious.io/privacy-policy/"
     name = "date"
     weight = 10
 
+[services]
+  [services.disqus]
+    shortname = 'under-ctrl'
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]

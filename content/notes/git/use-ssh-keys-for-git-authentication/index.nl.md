@@ -1,10 +1,11 @@
 ---
 title: "Use SSH-keys for GIT authentication"
 thumbnail: "/notes/use-ssh-keys-for-git-authentication/apollo.jpg"
-discussionId: "/notes/use-ssh-keys-for-git-authentication/"
 date: 2024-09-10
 toc: true
 featured : true
+comment: true
+identifier: "use-ssh-keys-for-git-authentication"
 draft: false
 slug: "/notes/use-ssh-keys-for-git-authentication/"
 categories: ["GIT"]

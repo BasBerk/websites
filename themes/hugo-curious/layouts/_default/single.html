@@ -20,13 +20,16 @@
     {{ end }}
     <div class="js-toc-content">
     {{- .Content }}
+    {{ if and ( ne .Site.Params.services.disqus.shortname "" ) ( ne .Params.comment false ) }}
+      {{ partial "disqus" . }}
+    {{ end }}
     </div>
     {{ if eq .Type "posts" }}
     <div style="border: 2px solid #efefef; padding: 2rem; margin-top: 2rem;">
       {{ partial "subscriber-form" . }}
     </div>
-    {{ if and ( ne .Site.Params.comment false ) ( ne .Params.comment false ) }}
-      {{ partial "comments" . }}
+    {{ if and ( ne .Site.Params.services.disqus.shortname false ) ( ne .Params.comment false ) }}
+      {{ partial "disqus" . }}
     {{ end }}
     {{ partial "related-posts" . }}
     {{ end }}
