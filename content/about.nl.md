@@ -3,6 +3,7 @@ title: "About me"
 slug: "/about/"
 discussionId: "/about/"
 date: 2024-10-10
+comment: false
 ---
 
 <img id="my-photo" alt="Bas Berkhout" src="/images/bas.jpeg">

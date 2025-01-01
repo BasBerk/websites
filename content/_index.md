@@ -1,6 +1,7 @@
 +++
 author = "Bas Berkhout"
 title = "Home"
+comment = false
 +++
 
 {{< quote author="Julie Andrews">}}
