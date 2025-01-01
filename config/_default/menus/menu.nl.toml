@@ -20,14 +20,14 @@
   weight = 45
 
 [[main]]
-  name = "Under CTRL"
-  url = "https://aicurious.io/"
+  name = "IPMHub"
+  url = "https://ipmhub.io/"
   parent = "Links"
   weight = 10
 
 [[main]]
-  name = "HUGO Framework"
-  url = "https://gohugo.io/"
+  name = "LinkedIn"
+  url = "https://www.linkedin.com/in/bas-berkhout"
   parent = "Links"
   weight = 20
 

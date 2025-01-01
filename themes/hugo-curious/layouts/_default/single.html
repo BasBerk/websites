@@ -22,6 +22,7 @@
     {{- .Content }}
     {{ if and ( ne .Site.Params.services.disqus.shortname "" ) ( ne .Params.comment false ) }}
     <br>
+    <h1>{{ i18n "reactions"}}</h1>
       {{ partial "disqus" . }}
     {{ end }}
     </div>

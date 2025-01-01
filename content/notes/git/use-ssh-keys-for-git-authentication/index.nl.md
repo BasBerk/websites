@@ -1,6 +1,6 @@
 ---
 title: "Use SSH-keys for GIT authentication"
-thumbnail: "/notes/use-ssh-keys-for-git-authentication/apollo.jpg"
+thumbnail: "/notes/use-ssh-keys-for-git-authentication/thumbnail.jpeg"
 date: 2024-09-10
 toc: true
 featured : true

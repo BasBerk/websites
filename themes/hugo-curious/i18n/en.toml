@@ -7,6 +7,9 @@ other = "Copyright"
 [all_rights]
 other = "All Rights Reserved"
 
+[reactions]
+other = "Reactions"
+
 [share_on]
 other = "Share on"
 
@@ -45,3 +48,4 @@ other = "All Tags"
 
 [all_series]
 other = "All Series"
+

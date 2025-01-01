@@ -1,6 +1,7 @@
 ---
 title: "SSH Key Authentication for Git Repository Management: Implementation Guide"
 thumbnail: "/notes/use-ssh-keys-for-git-authentication/thumbnail.jpeg"
+
 comment: true
 identifier: "use-ssh-keys-for-git-authentication"
 date: 2024-09-10

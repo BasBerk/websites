@@ -8,6 +8,9 @@ other = "Auteursrecht"
 [all_rights]
 other = "Alle Rechten Voorbehouden"
 
+[reactions]
+other = "Reacties"
+
 [share_on]
 other = "Delen op"
 
