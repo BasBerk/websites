@@ -23,18 +23,164 @@ comment: false
 }
 </style>
 
-**Hello!** I'm **Bas Berkhout** - A Senior Cloud Engineer, Developer, and Co-founder of IPMHub.io.
+**Hello!** I'm **Bas Berkhout** -  a Senior Cloud Engineer and Co-founder of IPMHub.io, focusing on cloud architecture and infrastructure automation.\
+Besides spending too much time behind a screen, I'm a father of three kids and love (off)road cycling, especially with my kids.\
+I still remember my first real love for IT when configuring my first networks and routers based on Slackware - yeah, I'm old!\
+These days, I'm more focused on developing solutions that allow DevOps and Platform teams to scale their services.
 
-I'm an experienced Senior Engineer with a passion for streamlining processes and systems. My background lies in cloud architecture, agile methodologies, and managed services. I'm a strong advocate for infrastructure as code and the power of automation to make implementations smoother and more reliable, ultimately leading to satisfied customers.
+# Technical background 
 
-I've always had strong opinions about ensuring high-quality implementations, with a focus on structure and organization. I dare to dream big, but I keep it realistic. I enjoy tackling challenges with solutions in mind, and provide clear feedback and recommendations. 
-My expertise in Azure, Kubernetes, and managed services enables me to be a trusted advisor for both my colleagues and clients.
+```yaml
+specializations:
+  cloud_architecture:
+    - Azure Infrastructure Design
+    - Kubernetes Orchestration
+    - Managed Services Implementation
+  methodologies:
+    - Infrastructure as Code
+    - Agile Development
+    - DevOps Practices
+  automation:
+    - Deployment Pipelines
+    - Configuration Management
+    - Process Optimization
+```
 
-Besides being a Cloud/Platform Engineer, I'm also the founder of IPMHub.io, a platform package manager with Infrastructure as Code in mind. With IPMHub, we enable organizations to develop and share complete solutions centrally. 
-This project reflects my drive for innovation and solving real-world problems in the tech industry, and it's amazing to see the impact it's already having.
+# Professional focus
 
-**Why this blog?**
+As a Senior Engineer, I specialize in:
 
-Throughout my career, I've continuously encountered new software, services, and challenges. This blog is my way of sharing my experiences, insights, and the solutions I've developed to overcome these obstacles. My goal is to equip you with the knowledge and tools you need to build your own innovative solutions.
+1. Cloud Architecture Design: Building scalable and resilient cloud infrastructures using Azure and Kubernetes
+2. Process Automation: Implementing CI/CD pipelines and infrastructure as code solutions
+3. Platform Engineering: Developing managed services and cloud-native applications
 
-Whether you're an experienced engineer or just starting out, I hope you'll find something valuable here. Feel free to respond, ask questions, and join the conversation!
+# IPMHub.io
+
+I'm the founder of IPMHub.io - a platform package manager designed for Infrastructure as Code workflows. In this role my main focus is the work on the frontend and Backend.
+
+```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': { 'lineColor': '#ffffff' }}}%%
+graph LR
+    A[Organization] -->|Develops| B[Platform Solution]
+    B -->|Shares via| C[IPMHub.io]
+    C -->|Enables| D[Centralized Distribution]
+    D -->|Benefits| E[Other Teams]
+```    
+
+### IPMHub.io enables organizations to:
+
+* Centralize platform solution development
+* Share complete infrastructure templates
+* Standardize deployment practices
+* Reduce implementation overhead
+
+# Certifications 
+As you can see, I did a deep dive into Azure and the Microsoft ecosystem over the last two decades.
+```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#0078D4',
+    'primaryTextColor': '#ffffff',
+    'lineColor': '#ffffff',
+    'fontSize': '16px',
+    'fontFamily': 'arial',
+    'labelBackground': '#2A2A2A',
+    'subGraphBackground': '#2A2A2A'
+  }
+}}%%
+
+flowchart TB
+    subgraph Foundations[<strong style='color: white'>Foundation Skills</strong>]
+        PSM["PSM I
+        Agile/Scrum Foundation"]
+        CKA["CKA
+        Kubernetes Operations"]
+    end
+
+    subgraph Azure[<strong style='color: white'>Azure Certified Professional</strong>]
+        subgraph Core[<strong style='color: white'>Core Certifications</strong>]
+            AZ104["AZ-104
+            Administrator Associate"]
+            AZ700["AZ-700
+            Network Engineer"]
+            AZ500["AZ-500
+            Security Engineer"]
+            AZ204["AZ-204
+            Developer Associate"]
+        end
+        
+        subgraph Advanced[<strong style='color: white'>Advanced Certifications</strong>]
+            AZ305["AZ-305
+            Solutions Architect
+            Expert"]
+            AZ400["AZ-400
+            DevOps Engineer
+            Expert"]
+        end
+    end
+
+    %% Relationships and Dependencies
+    PSM --> AZ400
+    CKA --> AZ400
+    AZ104 --> AZ305
+    AZ104 --> AZ400
+    AZ500 --> AZ305
+    AZ700 --> AZ305
+    AZ204 --> AZ400
+    AZ204 --> AZ305
+    
+    %% Styling
+    classDef scrumOrg fill:#1E73BE,stroke:#333,stroke-width:2px,color:#fff
+    classDef linuxFoundation fill:#009E60,stroke:#333,stroke-width:2px,color:#fff
+    classDef azureCore fill:#0078D4,stroke:#333,stroke-width:2px,color:#fff
+    classDef azureAdvanced fill:#00188F,stroke:#333,stroke-width:2px,color:#fff
+    
+    class PSM scrumOrg
+    class CKA linuxFoundation
+    class AZ104,AZ700,AZ500 azureCore
+    class AZ204,AZ305,AZ400 azureAdvanced
+```
+
+# Purpose of This Blog
+
+This technical blog serves as a knowledge repository:
+
+```py
+from dataclasses import dataclass
+from typing import List, Optional
+
+@dataclass
+class BlogContent:
+    """Represents the technical content structure of the blog."""
+    
+    topics: List[str] = [
+        "Cloud Architecture",
+        "Kubernetes Deployments",
+        "Infrastructure as Code",
+        "Azure Solutions",
+        "DevOps Practices"
+    ]
+    
+    def get_technical_guides(self) -> List[str]:
+        """Returns available technical guides by topic."""
+        return [
+            f"{topic}: Implementation Guide"
+            for topic in self.topics
+        ]
+    
+    def suggest_content(self, user_expertise: str) -> List[str]:
+        """Suggests content based on user expertise level."""
+        content_map = {
+            "beginner": ["Basic Concepts", "Getting Started"],
+            "intermediate": ["Best Practices", "Architecture Patterns"],
+            "advanced": ["Performance Optimization", "Advanced Deployment"]
+        }
+        return content_map.get(user_expertise.lower(), ["General Overview"])
+
+# Initialize blog content
+blog = BlogContent()
+```
+
+
+I welcome technical discussions and questions. Let's collaborate on solving complex infrastructure challenges together.
