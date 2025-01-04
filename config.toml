@@ -48,8 +48,8 @@ series = "series"
 author = "Bas Berkhout"
 #twitter = "@vietanhdev"
 largeTwitterCard = false # set to true if you want to show a large twitter card image. The default is a small twitter card image
-introDescription = "Building DevOps solutions. Deploy using IaC, from start to finish."
-description = "Building DevOps solutions. Deploy using IaC, from start to finish." # set your site's description here. will be use for home page content meta tags (seo). Alternatively set this description in your homepage content file i.e content/_index.md. Whatever is set in the latter will take precedence
+introDescription = "Building DevOps solutions. Deploy using IaC, Building SaaS solutions. Sharing Knowledge"
+description = "Building DevOps solutions. Deploy using IaC, Building SaaS solutions. Sharing Knowledge" # set your site's description here. will be use for home page content meta tags (seo). Alternatively set this description in your homepage content file i.e content/_index.md. Whatever is set in the latter will take precedence
 searchTypes = ["posts", "notes"]
 
 codeLineNumbers = true
