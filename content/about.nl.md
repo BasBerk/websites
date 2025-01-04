@@ -44,6 +44,10 @@ specialisaties:
     - Deployment Pipelines
     - Configuratiebeheer
     - Procesoptimalisatie
+  talen:
+    - PowerShell and Bash
+    - Terraform and Bicep
+    - Python
 ```
 
 # Professionele focus

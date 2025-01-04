@@ -44,6 +44,10 @@ specializations:
     - Deployment Pipelines
     - Configuration Management
     - Process Optimization
+  languages:
+    - PowerShell and Bash
+    - Terraform and Bicep
+    - Python
 ```
 
 # Professional focus
