@@ -12,10 +12,10 @@
     {{- end }}
   </a>
   <ul class="share">
-    <li><a class="twitter" title="Share by twitter"
-        href="https://twitter.com/share?url={{ .Permalink }}"
-        onclick="window.open(this.href, 'share-twitter', 'width=550,height=235');return false;">
-        <img src="/icons/twitter.png" alt="twitter">
+    <li><a class="bluesky" title="Share on BlueSky"
+        href="https://bsky.app/intent/compose?text={{ .Title }}{{ with .Site.Params.Author }} by @{{ . }}{{ end }} {{ .Permalink }}{{ with .Params.tags }}{{ range . }} %23{{ . }}{{ end }}{{ end }}"
+        onclick="window.open(this.href, 'share-bluesky', 'width=550,height=235');return false;">
+        <img src="/icons/bluesky.png" alt="bluesky">
       </a>
     </li>
     <li><a class="facebook" title="Share by facebook"
@@ -24,7 +24,7 @@
         <img src="/icons/facebook.svg" alt="facebook">
       </a>
     </li>
-    <li><a href="mailto:?subject={{ .Title }}" class="email"
+    <li><a href="mailto:?subject={{ .Title }}&body=You might want to read this: {{ .Permalink }}" class="email"
         title="Share by Email">
         <img src="/icons/email.png" alt="email">
       </a>
