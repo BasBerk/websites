@@ -4,14 +4,14 @@ thumbnail: "/notes/invoke-scripts-on-multiple-azure-vms/thumbnail.jpeg"
 date: 2025-01-08T10:46:39Z
 discussionId: "/notes/invoke-scripts-on-multiple-azure-vms/"
 identifier: "scripts-uitvoeren-azure-vms"
-slug: "scripts-uitvoeren-azure-vms"
+slug: "notes/invoke-scripts-on-multiple-azure-vms/"
 featured: false
 draft: false
 toc: true
 codeMaxLines: 10 # Override global value for how many lines within a code block before auto-collapsing.
 tags: ["Azure", "PowerShell", "IaaS", "DevOps"]
 comment: true
-description: "Leer hoe je efficiënt PowerShell-scripts kunt uitvoeren op meerdere Azure VMs met behulp van Azure RunCommand en PowerShell-automatisering."
+description: "Leer hoe je efficiënt PowerShell-scripts kunt uitvoeren op meerdere Azure VMs met behulp van `AzVMRunCommand` en PowerShell-automatisering."
 ---
 
 Moet je snel een script uitvoeren op meerdere Azure VMs? Deze handleiding laat zien hoe je dit kunt doen met behulp van Azure RunCommand.

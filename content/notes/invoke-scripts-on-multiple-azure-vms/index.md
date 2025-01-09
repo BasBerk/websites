@@ -1,22 +1,20 @@
 ---
 title: "Invoke Scripts on Multiple Azure VMs"
 thumbnail: "/notes/invoke-scripts-on-multiple-azure-vms/thumbnail.jpeg" # Sets thumbnail image appearing inside card on homepage.
-date: 2025-01-08T10:46:39Z
 discussionId: "/notes/invoke-scripts-on-multiple-azure-vms/"
-identifier: "invoke-scripts-azure-vms"
-slug: "invoke-scripts-azure-vms"
-featured: false
-draft: false
-codeMaxLines: 10 # Override global value for how many lines within a code block before auto-collapsing.
+date: 2025-01-08T10:46:39Z
 toc: true
+featured: false
+comment: true
+identifier: "invoke-scripts-azure-vms"
+slug: "notes/invoke-scripts-on-multiple-azure-vms/"
 categories: ["Azure", "PowerShell"]
 tags: ["Azure", "PowerShell", "DevOps", "IaaS"]
-comment: true
 description: "Learn how to efficiently execute PowerShell scripts across multiple Azure VMs using Azure RunCommand and PowerShell automation."
 ---
 
 
-Need to quickly run a script on multiple Azure VMs? This guide walks you through the process of creating and executing PowerShell scripts across multiple Azure virtual machines using the Azure RunCommand feature.
+Need to quickly run a script on multiple Azure VMs? This guide walks you through the process of creating and executing PowerShell scripts across multiple Azure virtual machines using the  `AzVMRunCommand` feature.
 
 ## Prerequisites
 
@@ -24,6 +22,7 @@ Before getting started, ensure you have:
 - PowerShell Az modules installed
 - Active Azure authentication
 - Appropriate permissions to access and modify target VMs
+
 
 ## Use Case: Creating Local Windows Accounts
 
@@ -164,9 +163,9 @@ foreach($vm in $vms) {
 
 ## Key Features
 
-1. **Tag-Based Filtering**: Target specific VMs using Azure tags
-3. **Status Verification**: Built-in verification of script execution status
-4. **Secure Account Creation**: Properly secured local account creation with appropriate group membership
+1. **Tag-gebaseerd Filteren**: Selecteer specifieke VMs met behulp van Azure-tags
+2. **AzVMRunCommand**: Voer PowerShell scripts uit vanaf jouw systeem op Azure virtual machines
+3. **Here-string**: Gebruik here-string om een inline script in jouw script te laden
 
 ## Security Considerations
 
