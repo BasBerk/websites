@@ -111,7 +111,7 @@ contactFormSubmitUrl = "https://formspree.io/f/mbllzwaq"
 
 # MailChimp Subscriber form
 # Comment below line to disable
-#mailChimpUrl = "https://vietanhdev.us13.list-manage.com/subscribe/post?u=c5f9d88238b4c0ec0106fe459&amp;id=e74e121dc8"
+mailChimpUrl = "https://under-ctrl.us7.list-manage.com/subscribe/post?u=a2890a0252ec8994852838388&amp;id=8842efeae1&"
 
 # Google Adsense
 # adsenseDataAdClient = ""

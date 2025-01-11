@@ -49,3 +49,17 @@ other = "All Tags"
 [all_series]
 other = "All Series"
 
+[form_subscribe]
+other = "Receive the monthly update"
+
+[form_name]
+other = "Your name"
+
+[form_email]
+other = "Your Email"
+
+[form_required]
+other = "Indicates required"
+
+[form_submit]
+other = "Subscribe"

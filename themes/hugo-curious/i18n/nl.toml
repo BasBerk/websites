@@ -49,3 +49,18 @@ other = "Alle Tags"
 
 [all_series]
 other = "Alle Series"
+
+[form_subscribe]
+other = "Ontvang maandelijks een update"
+
+[form_name]
+other = "Uw naam"
+
+[form_email]
+other = "Uw Email"
+
+[form_required]
+other = "Verplichte velden"
+
+[form_submit]
+other = "Verstuur"
