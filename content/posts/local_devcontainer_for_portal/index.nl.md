@@ -1,6 +1,6 @@
 ---
 title: "Een multi dev container setup voor OAuth 2.0 authenticatie"
-thumbnail: "/posts/multi-dev-container-setup-support-oauth2-pkse/thumbnail.jpeg"
+thumbnail: "/posts/multi-dev-container-setup-support-oauth2-pkse/thumbnail.png"
 date: 2025-01-15T10:46:39Z
 toc: true
 featured: true
