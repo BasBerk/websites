@@ -7,7 +7,7 @@ featured: true
 comment: true
 identifier: "multi-devcontainers-oauth"
 slug: "posts/multi-dev-container-setup-support-oauth2-pkse/"
-categories: ["vscode", "Development"]
+categories: ["VS Code", "Development"]
 tags: ["Flask", "OAuth", "PKSE", "Dev containers"]
 description: "A practical guide to setting up a local development environment that doesn't compromise on security. Learn how to handle OAuth 2.0 authentication properly while keeping your development workflow smooth."
 ---
