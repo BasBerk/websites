@@ -1,6 +1,6 @@
 ---
 title: "A multi dev container setup to support OAuth 2.0 authentication"
-thumbnail: "/posts/multi-dev-container-setup-support-oauth2-pkse/thumbnail.jpeg"
+thumbnail: "/posts/multi-dev-container-setup-support-oauth2-pkse/thumbnail.png"
 date: 2025-01-15T10:46:39Z
 toc: true
 featured: true
@@ -24,7 +24,7 @@ Before we begin, make sure you have the following installed:
 - OpenSSL (for generating self-signed certificates)
 - Git
 
-## The Setup and the Challenge
+## The setup and the challenge
 
 I mostly work on our [portal](https://portal.ipmhub.io) where all pages/routes need authentication handled by our remote Identity server. Without a valid token, the pages won't be accessible and you can't query the API for content. We leverage OAuth 2 for this, and while there might be other approaches, creating backdoors for local development didn't feel right. By implementing the same authentication and authorization structure in your local development environment, you'll never be surprised when the flow isn't working correctly.
 So when working on a page within the portal, I, as the developer, also first must authenticate and get authorized just like in production.
@@ -37,7 +37,7 @@ This is an important consideration - I found Flask's built-in HTTPS implementati
 
 This was necessary because, if I need to access / test a route that is behind protected route (a route that needs a user to be authenticated) we must pass the OAuth2 with PKCE flow.
 
-## OAuth2 with PKCE Flow
+## OAuth2 with PKCE flow
 
 Before we dive into the devcontainer, a bit of essential information about OAuth. 
 OAuth 2.0 with PKCE is an authorization framework that enables applications to securely obtain limited access to user accounts on remote services. Here's how it works:
@@ -100,11 +100,11 @@ flowchart TD
     linkStyle default stroke-width:2px,stroke:#666
 ```
 
-# The Configuration Files 
+# The configuration files 
 
 Let's get to it. We need to create two containers: one for Flask development and one for nginx. Visual Studio Code will be attached to the Flask development devcontainer, and nginx will listen on port 443 and route traffic to the Flask development server in the devcontainer.
 
-## Creating Self-Signed Certificates
+## Creating Self-Signed certificates
 
 Before setting up the containers, you'll need to generate self-signed certificates for local HTTPS. Here's how to do it:
 
@@ -139,7 +139,7 @@ COPY ./requirements.txt ./requirements.txt
 EXPOSE 5001
 ```
 
-## Nginx Container
+## Nginx container
 
 The nginx container handles the SSL termination and routing. Here's the `nginx.conf` file that handles routing to the devcontainer:
 
@@ -173,7 +173,7 @@ COPY ./certs/server.key /etc/nginx/ssl/server.key
 ENTRYPOINT ["nginx", "-g", "daemon off;"]
 ```
 
-## docker-compose.yml
+## Docker-compose.yml
 
 Since our dev environment contains multiple containers that need to interact with each other, docker-compose.yml helps us accomplish this:
 
@@ -250,7 +250,7 @@ Important configurations in this file:
 4. `shutdownAction` - stops the containers when VS Code stops
 5. `postCreateCommand` - creates and activates a virtual environment in the workspace directory
 
-## Troubleshooting Tips
+## Troubleshooting tips
 
 Here are some common issues you might encounter and how to resolve them:
 
@@ -267,7 +267,7 @@ Here are some common issues you might encounter and how to resolve them:
    - Confirm that your callback URL is properly registered with your identity provider
    - Check that the nginx configuration is properly forwarding the callback path
 
-# Wrapping Up
+# Wrapping up
 
 And there you have it! A solid local development setup that mirrors your production environment's authentication flow. No more worrying about certificate management or authentication backdoors.
 
@@ -280,4 +280,4 @@ A few quick tips from my experience:
 
 If you run into any issues or have ideas for improving this setup, I'd love to hear about them! Feel free to drop a comment below or create an issue in the repository.
 
-Next up, I might share how we handle automatic token refresh and session management in this setup - so stay tuned if you're interested in that!
+Next up, I might share how we handle automatic token refresh and session management in this setup - so stay tuned if you're interested in that! Or how to secure your routes with autehntication and authorization.

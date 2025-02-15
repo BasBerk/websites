@@ -11,7 +11,7 @@ categories: ["vscode", "Development"]
 tags: ["Flask", "OAuth", "PKSE", "Dev containers"]
 description: "Een praktische gids voor het opzetten van een lokale ontwikkelomgeving zonder compromissen op het gebied van beveiliging. Leer hoe je OAuth 2.0 authenticatie correct afhandelt terwijl je ontwikkelworkflow soepel blijft lopen."
 ---
-
+_Deze blog is door een LLM vertaald vanuit het engels._
 # Introductie
 
 De laatste paar dagen had ik wat problemen met Docker in mijn lokale ontwikkelomgeving, dus ben ik overgestapt op `Orb Stack`. Tijdens het opnieuw opzetten van mijn devcontainer zag ik wat mogelijkheden voor verbetering en dacht ik: waarom niet delen? In deze gids leer je hoe je een veilige lokale ontwikkelomgeving opzet die OAuth 2.0 authenticatie correct afhandelt, terwijl je ontwikkelworkflow soepel blijft lopen.
@@ -24,7 +24,7 @@ Voor we beginnen, zorg dat je het volgende hebt geïnstalleerd:
 - OpenSSL (voor het genereren van self-signed certificaten)
 - Git
 
-## De Setup en de Uitdaging
+## De setup en de uitdaging
 
 Ik werk voornamelijk aan onze [portal](https://portal.ipmhub.io) waar alle pagina's/routes authenticatie nodig hebben via onze Identity server. Zonder een geldig token zijn de pagina's niet toegankelijk en kun je de API niet bevragen voor content. We gebruiken hiervoor OAuth 2, en hoewel er andere aanpakken mogelijk zijn, voelde het niet goed om achterdeurtjes te maken voor lokale ontwikkeling. Door dezelfde authenticatie- en autorisatiestructuur in je lokale ontwikkelomgeving te implementeren, word je nooit verrast als de flow in productie niet werkt zoals verwacht.
 
@@ -38,7 +38,7 @@ Dit is een belangrijke overweging - ik vond de ingebouwde HTTPS-implementatie va
 
 Dit was noodzakelijk omdat, als ik een route wil testen die achter een beveiligde route zit (een route waarvoor een gebruiker geauthenticeerd moet zijn), we de OAuth2 met PKCE flow moeten doorlopen.
 
-## OAuth2 met PKCE Flow
+## OAuth2 met PKCE flow
 
 Voordat we in de devcontainer duiken, eerst wat essentiële informatie over OAuth. 
 OAuth 2.0 met PKCE is een autorisatieframework dat applicaties in staat stelt om veilig beperkte toegang te krijgen tot gebruikersaccounts op externe services. Zo werkt het:
@@ -105,7 +105,7 @@ flowchart TD
 
 Laten we beginnen. We hebben twee containers nodig: één voor Flask-ontwikkeling en één voor nginx. Visual Studio Code wordt gekoppeld aan de Flask development devcontainer, en nginx luistert op poort 443 en routeert verkeer naar de Flask development server in de devcontainer.
 
-## Self-Signed Certificaten Aanmaken
+## Self-Signed certificaten aanmaken
 
 Voordat we de containers opzetten, moeten we eerst self-signed certificaten genereren voor lokale HTTPS. Zo doe je dat:
 
@@ -140,7 +140,7 @@ COPY ./requirements.txt ./requirements.txt
 EXPOSE 5001
 ```
 
-## Nginx Container
+## Nginx container
 
 De nginx container handelt de SSL-terminatie en routing af. Hier is het `nginx.conf` bestand dat de routing naar de devcontainer regelt:
 
@@ -279,4 +279,4 @@ Nog een paar handige tips uit mijn ervaring:
 - Als je met een team werkt, deel dan de stappen voor het genereren van certificaten in je projectdocumentatie
 - Overweeg om een simpel script te maken om de hele omgeving in één keer op te zetten
 
-Loop je tegen problemen aan of heb je idee
+Binnenkort deel ik mogelijk hoe we automatische token-verversing en sessiebeheer in deze setup aanpakken - dus blijf kijken als je daarin geïnteresseerd bent! Of hoe je je routes kunt beveiligen met authenticatie en autorisatie.
