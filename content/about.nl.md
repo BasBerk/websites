@@ -187,4 +187,4 @@ class BlogContent:
 blog = BlogContent()
 ```
 
-Ik verwelkom technische discussies en vragen en laten we samen complexe infrastructuur-uitdagingen oplossen.
+Ik verwelkom elke technische discussie en vragen en laten we samen complexe infrastructuur-uitdagingen oplossen.
