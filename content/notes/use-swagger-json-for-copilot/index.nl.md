@@ -14,6 +14,8 @@ tags: ["AI", "API", "Development"]
 description: "Bespaar uren API-integratiewerk met deze VS Code productiviteitshack! Leer hoe je Swagger JSON-documentatie kunt gebruiken met GitHub Copilot om automatisch API-functies te genereren in enkele minuten. Een eenvoudige gids voor slimmere, snellere API-ontwikkeling."
 ---
 
+*_updated on 2025-04-25_*
+
 Hé allemaal! Ik heb een productiviteitshack om te delen die me enorm veel tijd bespaart met het werken met API's. Laat me je zien hoe je Swagger JSON-documentatie kunt gebruiken met VS Code Copilot om API-integratiecode te schrijven in minuten in plaats van uren.
 Wanneer je gaat werken met Large Language Models (LLM's) is precisie alles - hoe specifieker en gedetailleerder je input, hoe beter en nauwkeuriger je resultaten zullen zijn.
 
@@ -35,6 +37,12 @@ Afhankelijk van je configuratie, sla je het json-bestand op of maak je het aan i
 ---
 
 # 2. Laad het in VS Code
+
+## Laad (externe) content
+
+### Laad met #fetch
+Het is nu mogelijk om het swagger.json-bestand rechtstreeks in je project te laden met behulp van de `#fetch`-opdracht. Dit bespaart je de moeite van het handmatig downloaden en opslaan van het bestand. Gebruik gewoon de opdracht `#fetch` gevolgd door de URL van je Swagger JSON-bestand.
+![Swagger download link locatie](/notes/use-swagger-json-for-copilot/swagger2.png)
 
 Nu we de specificaties van onze API klaar hebben binnen ons project kunnen we dit gaan gebruiken.
 In dit voorbeeld heb ik al een Pyhon class die de logging, authenticatie, de `CRUD`-acties en de afhandeling van de asynchrone/synchrone requests in Python regelt. We hoeven alleen nog maar extra endpoints toe te voegen.
@@ -60,7 +68,7 @@ Deze stap is cruciaal omdat het Copilot helpt bij:
 
 ![Gebruik de `#file` variabele om een voorbeeldbestand te laden.](/notes/use-swagger-json-for-copilot/vscode-extension-var-2.png)
 
-### De Prompt
+## De Prompt
 
 Nu de prompt, nou dit is eigenlijk niet zo spannend, ik vraag CoPilot gewoon wat ik wil zien, maar het is belangrijk om zo exact mogelijk te zijn.
 

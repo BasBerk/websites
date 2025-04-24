@@ -13,6 +13,8 @@ tags: ["AI", "API", "Development"]
 description: "Save hours of API integration work with this VS Code productivity hack! Learn how to use Swagger JSON documentation with GitHub Copilot to automatically generate API functions in minutes. A simple guide to smarter, faster API development."
 ---
 
+*_updated on 2025-04-25_*
+
 Hey there! I've got an awesome productivity hack to share that's been saving me tons of time when working with APIs. Let me show you how to leverage Swagger JSON documentation with VS Code Copilot to write API integration code in minutes instead of hours.
 When working with Large Language Models (LLMs), precision is everything - the more specific and detailed your input, the better and more accurate your results will be.
 
@@ -34,6 +36,14 @@ Depending on your configuration, store or create a json in your project.
 ---
 
 # 2. Load it Into VS Code
+
+## Load (external) content
+
+### Load with #fetch
+It's now possible to load the swagger.json file directly in your project using the `#fetch` command. This saves you the hassle of downloading and storing the file manually. Just use the command `#fetch` followed by the URL of your Swagger JSON file. 
+
+![Swagger download link location](/notes/use-swagger-json-for-copilot/swagger2.png)
+
 
 Now we have the specifications of our API ready with our project we can start using this within our project.
 In this example I already have a Python class that handles logging, authentication, the `CRUD` actions and the handling the asynchronous / synchronous of the request in Python. And we only need to add for extra endpoints.
@@ -59,7 +69,7 @@ This step is crucial because it helps Copilot:
 
 ![Use the `#file` variable to load the an example file.](/notes/use-swagger-json-for-copilot/vscode-extension-var-2.png)
 
-### The Prompt
+## The Prompt
 
 Now the prompt, well this is the not really that excited I just ask CoPilot what I want to see, but it important to be exact as possible.
 
