@@ -14,6 +14,8 @@ tags: ["AI", "API", "Development"]
 description: "Bespaar uren API-integratiewerk met deze VS Code productiviteitshack! Leer hoe je Swagger JSON-documentatie kunt gebruiken met GitHub Copilot om automatisch API-functies te genereren in enkele minuten. Een eenvoudige gids voor slimmere, snellere API-ontwikkeling."
 ---
 
+*_updated on 2025-04-25_*
+
 Hé allemaal! Ik heb een productiviteitshack om te delen die me enorm veel tijd bespaart met het werken met API's. Laat me je zien hoe je Swagger JSON-documentatie kunt gebruiken met VS Code Copilot om API-integratiecode te schrijven in minuten in plaats van uren.
 Wanneer je gaat werken met Large Language Models (LLM's) is precisie alles - hoe specifieker en gedetailleerder je input, hoe beter en nauwkeuriger je resultaten zullen zijn.
 
