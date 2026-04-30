@@ -1,0 +1,29 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Code block</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--uc-paper); font-family: var(--uc-font-ui); }
+  .code-shell { background: #ecebe4; border: 1px solid #e6e3da; border-radius: 6px; overflow: hidden; }
+  .code-strip { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid #e6e3da; background: #f4f2ec; }
+  .filename { display: inline-flex; align-items:center; gap: 6px; font-family: var(--uc-font-mono); font-size: 11px; color: var(--uc-mute); text-transform: uppercase; letter-spacing: .08em; }
+  .copy { display:inline-flex; align-items:center; gap: 6px; font-size: 12px; color: var(--uc-mute); background: transparent; border: 0; cursor: pointer; padding: 4px 8px; border-radius: 4px; font-family: var(--uc-font-ui); }
+  .copy:hover { background: rgba(20,18,12,.06); color: var(--uc-ink-2); }
+  pre { margin: 0; padding: 14px 18px; font-family: var(--uc-font-mono); font-size: 13.5px; line-height: 1.65; color: #2b2a26; overflow-x: auto; font-feature-settings: "calt","liga","ss01"; }
+  .k{color:#8a3a73} .s{color:#5e6f1c} .n{color:#b8431a} .f{color:#2a5d8c} .t{color:#6a4a13} .c{color:#8a8779;font-style:italic}
+</style></head><body>
+<div class="code-shell">
+  <div class="code-strip">
+    <span class="filename"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg>main.bicep</span>
+    <button class="copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+  </div>
+<pre><span class="c">// Pin to a specific module version &amp; deploy as a stack</span>
+<span class="k">module</span> <span class="f">network</span> <span class="s">'br/public:network/virtual-network:0.5.2'</span> = {
+  <span class="t">name</span>: <span class="s">'hub-vnet-deploy'</span>
+  <span class="t">params</span>: {
+    <span class="t">name</span>:          <span class="s">'hub-prod-we'</span>
+    <span class="t">addressPrefixes</span>: [ <span class="s">'10.10.0.0/16'</span> ]
+    <span class="t">subnets</span>: <span class="n">subnetSpec</span>
+  }
+}</pre>
+</div>
+</body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Tags &amp; chips</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--uc-paper); font-family: var(--uc-font-ui); display:flex; flex-direction:column; gap: 16px; }
+  h4 { margin: 0; font-size: 12px; color: var(--uc-mute); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .row { display:flex; gap: 8px; flex-wrap: wrap; align-items:center; }
+  .pill { display:inline-flex; align-items:center; gap: 6px; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--uc-rule); background: var(--uc-paper-2); color: var(--uc-mute); font-weight: 500; }
+  .pill.active { background: #15140f; color: #fbfaf7; border-color: #15140f; }
+  .pill svg { width: 12px; height: 12px; }
+</style></head><body>
+<h4>Tags · uppercase chips</h4>
+<div class="row">
+  <span class="uc-tag">Bicep</span>
+  <span class="uc-tag">ARM Templates</span>
+  <span class="uc-tag">Azure DevOps</span>
+  <span class="uc-tag">DevOps</span>
+  <span class="uc-tag">Platform</span>
+  <span class="uc-tag">Terraform</span>
+</div>
+<h4>Filter chips · pill</h4>
+<div class="row">
+  <span class="pill active">All</span>
+  <span class="pill">Posts</span>
+  <span class="pill">Notes</span>
+  <span class="pill">Talks</span>
+</div>
+</body></html>

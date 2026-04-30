@@ -1,0 +1,24 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Accent</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--uc-paper); font-family: var(--uc-font-ui); display: flex; flex-direction: column; gap: 18px; }
+  h4 { margin: 0; font-size: 12px; color: var(--uc-mute); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .row { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1fr; gap: 12px; align-items: stretch; }
+  .sw { display:flex; flex-direction:column; gap: 6px; }
+  .chip { height: 64px; border-radius: 6px; border: 1px solid var(--uc-rule); display:flex; align-items:flex-end; padding: 8px 10px; }
+  .name { font-size: 11px; color: var(--uc-mute); font-family: var(--uc-font-mono); }
+  .hex  { font-size: 11px; color: var(--uc-ink); font-family: var(--uc-font-mono); }
+  .label { font-size: 12px; font-family: var(--uc-font-mono); }
+</style></head><body>
+<h4>Accent · Rust (used sparingly — links, marks, focus)</h4>
+<div class="row">
+  <div class="sw"><div class="chip" style="background:#b8431a;"><span class="label" style="color:#fbfaf7">Aa</span></div><div class="name">accent</div><div class="hex">#b8431a</div></div>
+  <div class="sw"><div class="chip" style="background:#8f3413;"><span class="label" style="color:#fbfaf7">Aa</span></div><div class="name">accent-hover</div><div class="hex">#8f3413</div></div>
+  <div class="sw"><div class="chip" style="background:#ffe7c2;"><span class="label" style="color:#15140f">Aa</span></div><div class="name">accent-mark</div><div class="hex">#ffe7c2</div></div>
+  <div class="sw"><div class="chip" style="background:#f5e3d6;"><span class="label" style="color:#15140f">Aa</span></div><div class="name">accent-soft</div><div class="hex">#f5e3d6</div></div>
+</div>
+<div style="font-family: var(--uc-font-body); font-size: 16px; color: var(--uc-ink); line-height: 1.6;">
+  Use the rust accent <a class="uc-link" style="color:inherit; text-decoration: underline; text-decoration-color: #b8431a; text-decoration-thickness: 1.5px; text-underline-offset: 3px;">on link underlines</a>, around <mark style="background:#ffe7c2; padding: .05em .25em; border-radius: 3px;">selected text</mark>, and on focus rings — never as a fill on chrome.
+</div>
+</body></html>

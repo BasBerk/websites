@@ -1,0 +1,20 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Radii</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--uc-paper); font-family: var(--uc-font-ui); }
+  h4 { margin: 0 0 14px; font-size: 12px; color: var(--uc-mute); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .item { display:flex; flex-direction:column; gap: 6px; align-items: flex-start; }
+  .box { width: 84px; height: 56px; background: #2b2a26; }
+  .name { font-family: var(--uc-font-mono); font-size: 12px; color: var(--uc-ink); }
+  .px { font-family: var(--uc-font-mono); font-size: 11px; color: var(--uc-mute); }
+</style></head><body>
+<h4>Radii — default is <code style="font-family:var(--uc-font-mono);background:#f4f2ec;padding:1px 5px;border-radius:3px">--uc-r</code> (6px)</h4>
+<div class="row">
+  <div class="item"><div class="box" style="border-radius:3px"></div><div class="name">--uc-r-sm</div><div class="px">3px · inline code, mark</div></div>
+  <div class="item"><div class="box" style="border-radius:6px"></div><div class="name">--uc-r</div><div class="px">6px · default</div></div>
+  <div class="item"><div class="box" style="border-radius:10px"></div><div class="name">--uc-r-lg</div><div class="px">10px · card, modal</div></div>
+  <div class="item"><div class="box" style="border-radius:999px;width:56px"></div><div class="name">--uc-r-pill</div><div class="px">999px · chip</div></div>
+</div>
+</body></html>

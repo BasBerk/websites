@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep \"\\\\.html$\")",
+      "Bash(hugo build *)",
+      "Bash(python3 *)",
+      "Bash(hugo server *)",
+      "Bash(curl -s http://localhost:1313/)",
+      "Bash(grep -l \"toc.*true\\\\|toc: true\" /Users/bas/Documents/code/bas/websites/content/posts/*.md)",
+      "Bash(hugo --minify)"
+    ]
+  }
+}

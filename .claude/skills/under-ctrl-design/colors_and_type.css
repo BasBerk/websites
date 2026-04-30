@@ -1,0 +1,339 @@
+/* ============================================================
+   UNDER CTRL — Design Tokens (Clean editorial, slightly nerdy)
+   ------------------------------------------------------------
+   Optimised for knowledge-sharing & code.
+   - Type: Inter Tight (UI), Source Serif 4 (editorial body),
+           JetBrains Mono (code).
+   - Color: paper / ink + a warm 12-step neutral, single rust accent.
+   - Code is a first-class surface, not a decorative gradient.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---------- Neutral scale (warm, paperlike) ---------- */
+  --uc-paper:        #fbfaf7;   /* page background, warm off-white */
+  --uc-paper-2:      #f4f2ec;   /* card / inset bg                 */
+  --uc-paper-3:      #ecebe4;   /* code-block bg (light)           */
+  --uc-rule:         #e6e3da;   /* hairline rule                   */
+  --uc-rule-strong:  #cfcbbe;
+  --uc-mute:         #6b6a63;   /* secondary text / metadata       */
+  --uc-ink-2:        #2b2a26;   /* heading ink, slightly lighter   */
+  --uc-ink:          #15140f;   /* body ink — never pure black     */
+
+  /* ---------- Dark mode neutrals ---------- */
+  --uc-dark-paper:    #14130f;
+  --uc-dark-paper-2:  #1c1b16;
+  --uc-dark-paper-3:  #23211a;
+  --uc-dark-rule:     #2c2a23;
+  --uc-dark-mute:     #9c998c;
+  --uc-dark-ink-2:    #e8e4d6;
+  --uc-dark-ink:      #f3efe2;
+
+  /* ---------- Accent (rust — restrained, ~Pantone 1675C) ---------- */
+  --uc-accent:        #b8431a;   /* primary accent, links underline */
+  --uc-accent-hover:  #8f3413;
+  --uc-accent-mark:   #ffe7c2;   /* highlight / <mark> bg           */
+  --uc-accent-soft:   #f5e3d6;   /* tag pill bg                     */
+
+  /* ---------- Semantic state colors (muted, editorial) ---------- */
+  --uc-info:          #2f6f99;
+  --uc-info-soft:     #e2eef6;
+  --uc-success:       #2f7d44;
+  --uc-success-soft:  #e2f0e6;
+  --uc-warn:          #946400;
+  --uc-warn-soft:     #f7ecd0;
+  --uc-danger:        #a8341e;
+  --uc-danger-soft:   #f5dcd5;
+
+  /* ---------- Code syntax (single, calm palette — works on light & dark) ---------- */
+  --uc-syn-bg:        #f4f2ec;
+  --uc-syn-fg:        #2b2a26;
+  --uc-syn-mute:      #8a8779;   /* comments                       */
+  --uc-syn-keyword:   #8a3a73;   /* purple — keywords, control flow */
+  --uc-syn-string:    #5e6f1c;   /* olive — strings                 */
+  --uc-syn-number:    #b8431a;   /* rust  — numbers, constants      */
+  --uc-syn-name:      #2a5d8c;   /* steel — fn / class names        */
+  --uc-syn-type:      #6a4a13;   /* tobacco — types, attrs          */
+  --uc-syn-error:     #a8341e;
+
+  --uc-syn-dark-bg:        #1c1b16;
+  --uc-syn-dark-fg:        #e8e4d6;
+  --uc-syn-dark-mute:      #6f6c5e;
+  --uc-syn-dark-keyword:   #d28abf;
+  --uc-syn-dark-string:    #c8d68a;
+  --uc-syn-dark-number:    #e89972;
+  --uc-syn-dark-name:      #8fb8e0;
+  --uc-syn-dark-type:      #d6b97b;
+
+  /* ---------- Type families ---------- */
+  --uc-font-ui:      'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --uc-font-body:    'Source Serif 4', 'Iowan Old Style', 'Charter', 'Georgia', serif;
+  --uc-font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --uc-font-display: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+
+  /* ---------- Modular type scale (1.200 minor third, 16px base) ---------- */
+  --uc-fs-xs:    0.75rem;     /* 12  — chips, captions       */
+  --uc-fs-sm:    0.875rem;    /* 14  — meta, table cells     */
+  --uc-fs-base:  1rem;        /* 16  — UI default            */
+  --uc-fs-body:  1.125rem;    /* 18  — editorial body        */
+  --uc-fs-lg:    1.25rem;     /* 20                          */
+  --uc-fs-h4:    1.375rem;    /* 22                          */
+  --uc-fs-h3:    1.625rem;    /* 26                          */
+  --uc-fs-h2:    2rem;        /* 32                          */
+  --uc-fs-h1:    2.625rem;    /* 42                          */
+  --uc-fs-display: 3.75rem;   /* 60  — hero only             */
+
+  /* ---------- Line height ladder ---------- */
+  --uc-lh-tight:  1.15;        /* display */
+  --uc-lh-snug:   1.3;         /* headings */
+  --uc-lh-normal: 1.55;        /* UI */
+  --uc-lh-prose:  1.7;         /* editorial body — generous */
+  --uc-lh-mono:   1.65;        /* code blocks */
+
+  /* ---------- Weights ---------- */
+  --uc-w-reg:    400;
+  --uc-w-med:    500;
+  --uc-w-sem:    600;
+  --uc-w-bold:   700;
+
+  /* ---------- Spacing ladder (4px base) ---------- */
+  --uc-s-1:  0.25rem;   /* 4  */
+  --uc-s-2:  0.5rem;    /* 8  */
+  --uc-s-3:  0.75rem;   /* 12 */
+  --uc-s-4:  1rem;      /* 16 */
+  --uc-s-5:  1.5rem;    /* 24 */
+  --uc-s-6:  2rem;      /* 32 */
+  --uc-s-7:  3rem;      /* 48 */
+  --uc-s-8:  4rem;      /* 64 */
+  --uc-s-9:  6rem;      /* 96 */
+
+  /* ---------- Radii (small — editorial doesn't pillow) ---------- */
+  --uc-r-sm:   3px;
+  --uc-r:      6px;
+  --uc-r-lg:   10px;
+  --uc-r-pill: 999px;
+
+  /* ---------- Shadows (subtle; for hover/elevation only) ---------- */
+  --uc-shadow-1: 0 1px 0 0 rgba(20, 18, 12, 0.04), 0 1px 2px rgba(20, 18, 12, 0.05);
+  --uc-shadow-2: 0 1px 0 0 rgba(20, 18, 12, 0.04), 0 4px 12px rgba(20, 18, 12, 0.06);
+  --uc-shadow-3: 0 8px 28px rgba(20, 18, 12, 0.08), 0 2px 4px rgba(20, 18, 12, 0.04);
+  --uc-focus-ring: 0 0 0 3px rgba(184, 67, 26, 0.25);
+
+  /* ---------- Layout ---------- */
+  --uc-measure: 68ch;          /* prose column                */
+  --uc-content-w: 1080px;      /* outer container             */
+  --uc-gutter: 1.5rem;
+
+  /* ---------- Motion (calm) ---------- */
+  --uc-ease:    cubic-bezier(0.2, 0, 0, 1);
+  --uc-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --uc-dur-1:   120ms;
+  --uc-dur-2:   200ms;
+  --uc-dur-3:   320ms;
+}
+
+/* ============================================================
+   Dark mode — invert neutrals, keep accent identical
+   ============================================================ */
+:root[data-mode="dark"], :root.dark {
+  --uc-paper:    var(--uc-dark-paper);
+  --uc-paper-2:  var(--uc-dark-paper-2);
+  --uc-paper-3:  var(--uc-dark-paper-3);
+  --uc-rule:     var(--uc-dark-rule);
+  --uc-rule-strong: #3a382e;
+  --uc-mute:     var(--uc-dark-mute);
+  --uc-ink-2:    var(--uc-dark-ink-2);
+  --uc-ink:      var(--uc-dark-ink);
+
+  --uc-syn-bg:      var(--uc-syn-dark-bg);
+  --uc-syn-fg:      var(--uc-syn-dark-fg);
+  --uc-syn-mute:    var(--uc-syn-dark-mute);
+  --uc-syn-keyword: var(--uc-syn-dark-keyword);
+  --uc-syn-string:  var(--uc-syn-dark-string);
+  --uc-syn-number:  var(--uc-syn-dark-number);
+  --uc-syn-name:    var(--uc-syn-dark-name);
+  --uc-syn-type:    var(--uc-syn-dark-type);
+
+  --uc-accent-mark: #5a3814;
+  --uc-accent-soft: #2c1f15;
+}
+
+/* ============================================================
+   Element defaults — drop these via .uc on element or import
+   the file globally.
+   ============================================================ */
+html.uc, .uc {
+  font-family: var(--uc-font-ui);
+  color: var(--uc-ink);
+  background: var(--uc-paper);
+  font-size: var(--uc-fs-base);
+  line-height: var(--uc-lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.uc-prose {
+  font-family: var(--uc-font-body);
+  font-size: var(--uc-fs-body);
+  line-height: var(--uc-lh-prose);
+  color: var(--uc-ink);
+  max-width: var(--uc-measure);
+  font-feature-settings: "kern", "liga", "onum";
+}
+
+.uc-prose > * + * { margin-top: 1em; }
+.uc-prose h1, .uc-prose h2, .uc-prose h3, .uc-prose h4 {
+  font-family: var(--uc-font-ui);
+  letter-spacing: -0.015em;
+  color: var(--uc-ink-2);
+  line-height: var(--uc-lh-snug);
+}
+.uc-prose h1 { font-size: var(--uc-fs-h1); font-weight: var(--uc-w-bold); margin-top: 0; }
+.uc-prose h2 { font-size: var(--uc-fs-h2); font-weight: var(--uc-w-sem); margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--uc-rule); }
+.uc-prose h3 { font-size: var(--uc-fs-h3); font-weight: var(--uc-w-sem); margin-top: 1.6em; }
+.uc-prose h4 { font-size: var(--uc-fs-h4); font-weight: var(--uc-w-med); margin-top: 1.4em; }
+
+.uc-prose p   { font-size: var(--uc-fs-body); }
+.uc-prose strong { font-weight: var(--uc-w-sem); color: var(--uc-ink-2); }
+.uc-prose em     { font-style: italic; }
+
+.uc-prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--uc-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--uc-dur-2) var(--uc-ease);
+}
+.uc-prose a:hover { text-decoration-color: var(--uc-ink); color: var(--uc-accent); }
+
+.uc-prose mark {
+  background: var(--uc-accent-mark);
+  color: var(--uc-ink);
+  padding: 0.05em 0.25em;
+  border-radius: var(--uc-r-sm);
+}
+
+.uc-prose blockquote {
+  border-left: 3px solid var(--uc-accent);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  color: var(--uc-mute);
+  font-style: italic;
+}
+
+.uc-prose hr {
+  border: 0;
+  border-top: 1px solid var(--uc-rule);
+  margin: 2.5em 0;
+}
+
+/* ---- Inline code ---- */
+.uc-prose code,
+.uc code {
+  font-family: var(--uc-font-mono);
+  font-size: 0.92em;
+  background: var(--uc-paper-2);
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r-sm);
+  padding: 0.05em 0.35em;
+  color: var(--uc-ink-2);
+  font-feature-settings: "calt", "liga";
+}
+
+/* ---- Code blocks ---- */
+.uc-pre, .uc-prose pre {
+  font-family: var(--uc-font-mono);
+  font-size: 0.875rem;
+  line-height: var(--uc-lh-mono);
+  background: var(--uc-syn-bg);
+  color: var(--uc-syn-fg);
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r);
+  padding: var(--uc-s-4) var(--uc-s-5);
+  overflow-x: auto;
+  font-feature-settings: "calt", "liga", "ss01";
+  tab-size: 2;
+}
+.uc-pre code, .uc-prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Token classes (use these from your highlighter, e.g. Prism / Shiki) */
+.uc-tok-comment { color: var(--uc-syn-mute); font-style: italic; }
+.uc-tok-keyword { color: var(--uc-syn-keyword); }
+.uc-tok-string  { color: var(--uc-syn-string); }
+.uc-tok-number  { color: var(--uc-syn-number); }
+.uc-tok-name    { color: var(--uc-syn-name); }
+.uc-tok-type    { color: var(--uc-syn-type); }
+.uc-tok-error   { color: var(--uc-syn-error); text-decoration: underline wavy; }
+
+/* ============================================================
+   UI atoms
+   ============================================================ */
+.uc-btn {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-base);
+  font-weight: var(--uc-w-med);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uc-s-2);
+  padding: 0.55rem 1rem;
+  border-radius: var(--uc-r);
+  border: 1px solid var(--uc-rule-strong);
+  background: var(--uc-paper);
+  color: var(--uc-ink);
+  cursor: pointer;
+  transition: background var(--uc-dur-1) var(--uc-ease), border-color var(--uc-dur-1) var(--uc-ease);
+}
+.uc-btn:hover    { background: var(--uc-paper-2); border-color: var(--uc-ink-2); }
+.uc-btn:active   { background: var(--uc-paper-3); }
+.uc-btn:focus-visible { outline: none; box-shadow: var(--uc-focus-ring); }
+
+.uc-btn--primary {
+  background: var(--uc-ink);
+  border-color: var(--uc-ink);
+  color: var(--uc-paper);
+}
+.uc-btn--primary:hover  { background: var(--uc-ink-2); border-color: var(--uc-ink-2); }
+.uc-btn--primary:active { background: #000; }
+
+.uc-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.uc-btn--ghost:hover { background: var(--uc-paper-2); }
+
+.uc-tag {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-xs);
+  font-weight: var(--uc-w-med);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--uc-r-sm);
+  background: var(--uc-paper-2);
+  color: var(--uc-mute);
+  border: 1px solid var(--uc-rule);
+}
+
+.uc-input {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-base);
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--uc-rule-strong);
+  border-radius: var(--uc-r);
+  background: var(--uc-paper);
+  color: var(--uc-ink);
+  width: 100%;
+}
+.uc-input:focus { outline: none; border-color: var(--uc-ink); box-shadow: var(--uc-focus-ring); }
+
+/* ============================================================
+   Selection
+   ============================================================ */
+::selection { background: var(--uc-accent-mark); color: var(--uc-ink); }

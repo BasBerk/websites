@@ -1,87 +1,1309 @@
-// add custom sass in this file
+// -- Under CTRL - Component overrides -----------------------------------------
+// Applies UC design tokens to all hugo-curious theme components.
+// Import order: last in main.sass, so these rules win.
 
-/* Background */ .chroma { color: #272822; background-color: #fafafa }
-/* Error */ .chroma .err { color: #960050; background-color: #1e0010 }
-/* LineTableTD */ .chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
-/* LineTable */ .chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; width: auto; overflow: auto; display: block; }
-/* LineHighlight */ .chroma .hl { display: block; width: 100%;background-color: #ffffcc }
-/* LineNumbersTable */ .chroma .lnt { margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f }
-/* LineNumbers */ .chroma .ln { margin-right: 0.4em; padding: 0 0.4em 0 0.4em;color: #7f7f7f }
-/* Keyword */ .chroma .k { color: #00a8c8 }
-/* KeywordConstant */ .chroma .kc { color: #00a8c8 }
-/* KeywordDeclaration */ .chroma .kd { color: #00a8c8 }
-/* KeywordNamespace */ .chroma .kn { color: #f92672 }
-/* KeywordPseudo */ .chroma .kp { color: #00a8c8 }
-/* KeywordReserved */ .chroma .kr { color: #00a8c8 }
-/* KeywordType */ .chroma .kt { color: #00a8c8 }
-/* Name */ .chroma .n { color: #e3e3e3 }
-/* NameAttribute */ .chroma .na { color: #75af00 }
-/* NameBuiltin */ .chroma .nb { color: #e3e3e3 }
-/* NameBuiltinPseudo */ .chroma .bp { color: #e3e3e3 }
-/* NameClass */ .chroma .nc { color: #75af00 }
-/* NameConstant */ .chroma .no { color: #00a8c8 }
-/* NameDecorator */ .chroma .nd { color: #75af00 }
-/* NameEntity */ .chroma .ni { color: #e3e3e3 }
-/* NameException */ .chroma .ne { color: #75af00 }
-/* NameFunction */ .chroma .nf { color: #75af00 }
-/* NameFunctionMagic */ .chroma .fm { color: #e3e3e3 }
-/* NameLabel */ .chroma .nl { color: #e3e3e3 }
-/* NameNamespace */ .chroma .nn { color: #e3e3e3 }
-/* NameOther */ .chroma .nx { color: #75af00 }
-/* NameProperty */ .chroma .py { color: #e3e3e3 }
-/* NameTag */ .chroma .nt { color: #f92672 }
-/* NameVariable */ .chroma .nv { color: #e3e3e3 }
-/* NameVariableClass */ .chroma .vc { color: #e3e3e3 }
-/* NameVariableGlobal */ .chroma .vg { color: #e3e3e3 }
-/* NameVariableInstance */ .chroma .vi { color: #e3e3e3 }
-/* NameVariableMagic */ .chroma .vm { color: #e3e3e3 }
-/* Literal */ .chroma .l { color: #ae81ff }
-/* LiteralDate */ .chroma .ld { color: #d88200 }
-/* LiteralString */ .chroma .s { color: #d88200 }
-/* LiteralStringAffix */ .chroma .sa { color: #d88200 }
-/* LiteralStringBacktick */ .chroma .sb { color: #d88200 }
-/* LiteralStringChar */ .chroma .sc { color: #d88200 }
-/* LiteralStringDelimiter */ .chroma .dl { color: #d88200 }
-/* LiteralStringDoc */ .chroma .sd { color: #d88200 }
-/* LiteralStringDouble */ .chroma .s2 { color: #d88200 }
-/* LiteralStringEscape */ .chroma .se { color: #8045ff }
-/* LiteralStringHeredoc */ .chroma .sh { color: #d88200 }
-/* LiteralStringInterpol */ .chroma .si { color: #d88200 }
-/* LiteralStringOther */ .chroma .sx { color: #d88200 }
-/* LiteralStringRegex */ .chroma .sr { color: #d88200 }
-/* LiteralStringSingle */ .chroma .s1 { color: #d88200 }
-/* LiteralStringSymbol */ .chroma .ss { color: #d88200 }
-/* LiteralNumber */ .chroma .m { color: #ae81ff }
-/* LiteralNumberBin */ .chroma .mb { color: #ae81ff }
-/* LiteralNumberFloat */ .chroma .mf { color: #ae81ff }
-/* LiteralNumberHex */ .chroma .mh { color: #ae81ff }
-/* LiteralNumberInteger */ .chroma .mi { color: #ae81ff }
-/* LiteralNumberIntegerLong */ .chroma .il { color: #ae81ff }
-/* LiteralNumberOct */ .chroma .mo { color: #ae81ff }
-/* Operator */ .chroma .o { color: #f92672 }
-/* OperatorWord */ .chroma .ow { color: #f92672 }
-/* Punctuation */ .chroma .p { color: #e3e3e3 }
-/* Comment */ .chroma .c { color: #75715e }
-/* CommentHashbang */ .chroma .ch { color: #75715e }
-/* CommentMultiline */ .chroma .cm { color: #75715e }
-/* CommentSingle */ .chroma .c1 { color: #75715e }
-/* CommentSpecial */ .chroma .cs { color: #75715e }
-/* CommentPreproc */ .chroma .cp { color: #75715e }
-/* CommentPreprocFile */ .chroma .cpf { color: #75715e }
-/* GenericEmph */ .chroma .ge { font-style: italic }
-/* GenericStrong */ .chroma .gs { font-weight: bold }
+// -- Global resets -------------------------------------------------------------
 
+body {
+  background: var(--uc-paper);
+  color: var(--uc-ink);
+}
+
+a:not([class]) {
+  color: var(--uc-accent);
+}
+
+// -- Navigation ----------------------------------------------------------------
+
+.nav_header {
+  background: var(--uc-paper);
+  border-bottom: 1px solid var(--uc-rule);
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99;
+  padding: 0 var(--uc-gutter);
+  box-shadow: none;
+  transition: border-color var(--uc-dur-1) var(--uc-ease);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--uc-content-w);
+  margin: 0 auto;
+  height: 3.25rem;
+  color: var(--uc-ink-2);
+}
+
+.nav_brand,
+.site-title,
+.nav_brand .site-title {
+  font-family: var(--uc-font-ui);
+  font-weight: var(--uc-w-bold);
+  font-size: var(--uc-fs-base);
+  letter-spacing: -0.01em;
+  color: var(--uc-ink-2) !important;
+  text-decoration: none;
+}
+
+.nav_brand:hover .site-title,
+.nav_brand:hover {
+  color: var(--uc-ink) !important;
+}
+
+.nav_item {
+  font-family: var(--uc-font-ui);
+  font-weight: var(--uc-w-med);
+  font-size: var(--uc-fs-sm);
+  color: var(--uc-mute);
+  text-decoration: none;
+  padding: 0 var(--uc-s-3);
+  transition: color var(--uc-dur-1) var(--uc-ease);
+}
+
+.nav_item:hover {
+  color: var(--uc-ink-2);
+  text-decoration: none;
+}
+
+.nav_active,
+.nav_item.active {
+  color: var(--uc-ink-2) !important;
+  font-weight: var(--uc-w-sem);
+}
+
+.nav_body {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: var(--uc-s-1);
+}
+
+.nav_sub {
+  background: var(--uc-paper);
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r);
+  box-shadow: var(--uc-shadow-2);
+}
+
+.nav_child {
+  color: var(--uc-ink-2);
+  background: transparent;
+}
+
+.nav_child:hover {
+  background: var(--uc-paper-2);
+  color: var(--uc-ink);
+}
+
+.nav_icon svg {
+  fill: none;
+  stroke: var(--uc-mute);
+  stroke-width: 1.5;
+}
+
+.logo {
+  max-height: 2rem;
+  width: auto;
+}
+
+// -- Page layout ---------------------------------------------------------------
+
+.wrap {
+  max-width: var(--uc-content-w);
+  margin: 0 auto;
+  padding: var(--uc-s-7) var(--uc-gutter);
+}
+
+.content {
+  max-width: var(--uc-content-w);
+  margin: 0 auto;
+}
+
+.content.grid-inverse,
+.content.without-toc {
+  padding: var(--uc-s-7) var(--uc-gutter);
+  max-width: var(--uc-content-w) !important;  // beats _components.sass .content.without-toc{max-width:800px}
+}
+
+// -- Article / single post -----------------------------------------------------
+
+.post_content {
+  font-family: var(--uc-font-body);
+  font-size: var(--uc-fs-body);
+  line-height: var(--uc-lh-prose);
+  color: var(--uc-ink);
+  min-width: 0; // prevent grid blowout
+}
+
+// Grid layout (with TOC) — content fills the entire first column, no inner max-width
+.grid-inverse .post_content {
+  max-width: none !important;
+}
+
+// When no sidebar, constrain to comfortable reading measure and center
+.without-toc .post_content {
+  max-width: var(--uc-measure);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.js-toc-content {
+  text-align: left;
+}
 
 .js-toc-content p {
-    text-align: justify;
+  text-align: left;
+  margin: var(--uc-s-4) 0;
 }
 
-.content.type-post {
-    max-width: 1250px;
+.post_title {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-h1);
+  font-weight: var(--uc-w-bold);
+  letter-spacing: -0.02em;
+  line-height: var(--uc-lh-tight);
+  color: var(--uc-ink-2);
+  margin-bottom: var(--uc-s-4);
 }
+
+// -- Post content headings -----------------------------------------------------
+// Override _components.sass which sets orange color, bold h2, and ● / + pseudo-content
+
+.post_content h2,
+.js-toc-content h2 {
+  font-family: var(--uc-font-ui) !important;
+  font-size: var(--uc-fs-h2) !important;
+  font-weight: var(--uc-w-sem) !important;
+  letter-spacing: -0.015em !important;
+  color: var(--uc-ink-2) !important;
+  line-height: var(--uc-lh-snug) !important;
+  border-bottom: none !important;
+  border-top: 1px solid var(--uc-rule) !important;
+  padding-top: var(--uc-s-5) !important;
+  margin-top: var(--uc-s-7) !important;
+  margin-bottom: var(--uc-s-3) !important;
+}
+
+.post_content h3,
+.js-toc-content h3 {
+  font-family: var(--uc-font-ui) !important;
+  font-size: var(--uc-fs-h3) !important;
+  font-weight: var(--uc-w-sem) !important;
+  letter-spacing: -0.01em !important;
+  color: var(--uc-ink-2) !important;
+  line-height: var(--uc-lh-snug) !important;
+  margin-top: var(--uc-s-6) !important;
+  margin-bottom: var(--uc-s-2) !important;
+}
+
+.post_content h3::before,
+.js-toc-content h3::before {
+  content: none !important;  // remove the ● prefix from _components.sass
+}
+
+.post_content h4,
+.js-toc-content h4 {
+  font-family: var(--uc-font-ui) !important;
+  font-size: var(--uc-fs-h4) !important;
+  font-weight: var(--uc-w-med) !important;
+  color: var(--uc-ink-2) !important;
+  line-height: var(--uc-lh-snug) !important;
+  margin-top: var(--uc-s-5) !important;
+  margin-bottom: var(--uc-s-2) !important;
+}
+
+.post_content h4::before,
+.js-toc-content h4::before {
+  content: none !important;  // remove the + prefix from _components.sass
+}
+
+.post_content h5,
+.js-toc-content h5 {
+  font-family: var(--uc-font-ui) !important;
+  font-size: var(--uc-fs-lg) !important;
+  font-weight: var(--uc-w-med) !important;
+  color: var(--uc-ink-2) !important;
+  margin-top: var(--uc-s-5) !important;
+}
+
+.post_content h6,
+.js-toc-content h6 {
+  font-family: var(--uc-font-ui) !important;
+  font-size: var(--uc-fs-base) !important;
+  font-weight: var(--uc-w-med) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--uc-mute) !important;
+  margin-top: var(--uc-s-5) !important;
+}
+
+// Links inside prose — inherit ink color, rust underline
+.js-toc-content a:not([class]) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--uc-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color var(--uc-dur-2) var(--uc-ease);
+}
+
+.js-toc-content a:not([class]):hover {
+  color: var(--uc-accent);
+}
+
+// Images in content — remove old gradient border from _components.sass
+.post_content img,
+.js-toc-content img {
+  border: none !important;
+  border-image: none !important;
+  padding: 0 !important;
+  border-radius: var(--uc-r);
+  box-shadow: var(--uc-shadow-1);
+}
+
+// Post meta (date, read time)
+.post_meta,
+.post-meta,
+.meta {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  color: var(--uc-mute);
+  display: flex;
+  align-items: center;
+  gap: var(--uc-s-3);
+  flex-wrap: wrap;
+  margin: var(--uc-s-3) 0 var(--uc-s-5);
+}
+
+.reading-time {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  color: var(--uc-mute);
+  font-weight: var(--uc-w-reg);
+}
+
+// Featured image
+.image_featured {
+  width: 100%;
+  border-radius: var(--uc-r);
+  margin: var(--uc-s-5) 0;
+}
+
+// -- Tags / pills --------------------------------------------------------------
+// Note: tags use class="post_tag button button_translucent" in templates.
+// .button and .button_translucent in _components.sass have higher specificity,
+// so we match them explicitly and use targeted overrides.
+
+.post_tag,
+.post_tag.button,
+.post_tag.button.button_translucent,
+.tag,
+.color-tag {
+  display: inline-flex !important;
+  align-items: center;
+  font-family: var(--uc-font-ui) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--uc-paper-2) !important;
+  color: var(--uc-mute) !important;
+  border-radius: var(--uc-r-pill) !important;
+  padding: 4px 10px !important;
+  text-decoration: none !important;
+  transition: background var(--uc-dur-1) var(--uc-ease), border-color var(--uc-dur-1) var(--uc-ease), color var(--uc-dur-1) var(--uc-ease);
+  border: 1px solid var(--uc-rule) !important;
+  line-height: 1.4;
+}
+
+.post_tag:hover,
+.post_tag.button:hover,
+.post_tag.button.button_translucent:hover,
+.tag:hover {
+  background: var(--uc-paper-3) !important;
+  border-color: var(--uc-rule-strong) !important;
+  color: var(--uc-ink-2) !important;
+  text-decoration: none !important;
+}
+
+// -- Post feed / archive (home page cards) -------------------------------------
+
+.post-feed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uc-s-5);
+  padding: var(--uc-s-5) 0 0;
+  margin: 0;
+}
+
+.post-card {
+  background: var(--uc-paper) !important;
+  border: 1px solid var(--uc-rule) !important;
+  border-image: none !important;
+  border-radius: var(--uc-r-lg) !important;
+  box-shadow: var(--uc-shadow-1) !important;
+  color: var(--uc-ink) !important;
+  flex: 1 1 20rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0 !important;
+  min-height: auto !important;
+  transform: none !important;
+  transition: border-color var(--uc-dur-2) var(--uc-ease), box-shadow var(--uc-dur-2) var(--uc-ease) !important;
+}
+
+.post-card:hover {
+  border-color: var(--uc-rule-strong) !important;
+  box-shadow: var(--uc-shadow-2) !important;
+  transform: none !important;   // no scale — UC rule
+  text-decoration: none;
+}
+
+.post-card-image-link {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--uc-r-lg) var(--uc-r-lg) 0 0;
+}
+
+.post-card-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--uc-r-lg) var(--uc-r-lg) 0 0;
+  display: block;
+  margin: 0;
+  transform: none !important;  // kill the scale(1.1)rotate hover from _excerpt.scss
+  transition: none !important;
+}
+
+.post-card-content {
+  padding: var(--uc-s-5);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+// The content-link wraps both title and excerpt — must not look like a link
+.post-card-content-link {
+  text-decoration: none !important;
+  color: var(--uc-ink) !important;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+}
+
+// Title (h2 in template, styled as h3-equivalent from UC spec)
+.post-card-title,
+.post-card-title.gradient-effect {
+  font-family: var(--uc-font-ui) !important;
+  font-size: var(--uc-fs-h4) !important;   // 22px
+  font-weight: var(--uc-w-sem) !important;
+  letter-spacing: -0.01em !important;
+  line-height: var(--uc-lh-snug) !important;
+  color: var(--uc-ink-2) !important;
+  margin: 0 0 var(--uc-s-2) !important;
+  text-transform: none !important;
+  background: none !important;
+}
+
+// The actual title <a> — plain ink, no underline, no gradient
+.card-link,
+.post-card-title .card-link,
+.gradient-effect .card-link,
+.gradient-effect a {
+  color: var(--uc-ink-2) !important;
+  text-decoration: none !important;
+  background: none !important;
+  background-size: 0 !important;
+  padding-bottom: 0 !important;
+  transition: color var(--uc-dur-1) var(--uc-ease) !important;
+}
+
+.card-link:hover,
+.post-card-title .card-link:hover,
+.gradient-effect .card-link:hover,
+.gradient-effect a:hover {
+  color: var(--uc-ink) !important;
+  text-decoration: none !important;
+  background: none !important;
+  background-size: 0 !important;
+}
+
+.post-card-excerpt {
+  font-family: var(--uc-font-body) !important;
+  font-size: var(--uc-fs-base) !important;
+  color: var(--uc-mute) !important;
+  line-height: 1.6 !important;
+  flex: 1;
+  max-width: none !important;
+}
+
+.post-card-excerpt p {
+  color: var(--uc-mute) !important;
+  margin: 0;
+}
+
+// Card meta footer (author + read time) — bottom strip
+.post-card-meta.center {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: var(--uc-s-3) var(--uc-s-5) var(--uc-s-4) !important;
+  border-top: 1px solid var(--uc-rule) !important;
+  border-image: none !important;
+  margin-top: var(--uc-s-3);
+}
+
+.author-list-item,
+.author-list-item a,
+.footer-color {
+  font-family: var(--uc-font-ui) !important;
+  font-size: var(--uc-fs-sm) !important;
+  color: var(--uc-mute) !important;
+  text-decoration: none;
+}
+
+.author-list-item a:hover,
+.footer-color:hover {
+  color: var(--uc-ink-2) !important;
+}
+
+.reading-time {
+  font-family: var(--uc-font-ui) !important;
+  font-size: var(--uc-fs-sm) !important;
+  color: var(--uc-mute) !important;
+  font-weight: var(--uc-w-reg) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  line-height: normal !important;
+  margin: 0 !important;
+}
+
+// Post header tags row (categories above title)
+.post-card .post_meta,
+.header-container .post_meta {
+  padding-bottom: var(--uc-s-3) !important;
+  gap: var(--uc-s-2);
+}
+
+// Share overlay — hide on cards (not UC pattern)
+article .share {
+  display: none;
+}
+
+.post-card-footer {
+  padding: 0 var(--uc-s-5) var(--uc-s-4);
+  display: flex;
+  gap: var(--uc-s-2);
+  flex-wrap: wrap;
+}
+
+.author-list-item {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  color: var(--uc-mute);
+}
+
+// -- Archive list --------------------------------------------------------------
+
+.archive {
+  max-width: var(--uc-content-w);
+}
+
+.article-wrap,
+.archive_item {
+  border-bottom: 1px solid var(--uc-rule);
+  padding: var(--uc-s-5) 0;
+}
+
+.article-wrap:last-child,
+.archive_item:last-child {
+  border-bottom: none;
+}
+
+// -- Ghost button (sidebar "About This Site", etc.) ----------------------------
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uc-s-2);
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  font-weight: var(--uc-w-med);
+  color: var(--uc-ink-2);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r);
+  padding: var(--uc-s-2) var(--uc-s-4);
+  transition: border-color var(--uc-dur-1) var(--uc-ease), color var(--uc-dur-1) var(--uc-ease);
+  cursor: pointer;
+  margin-top: var(--uc-s-3);
+}
+
+.btn-ghost:hover {
+  border-color: var(--uc-rule-strong);
+  color: var(--uc-ink);
+  text-decoration: none;
+}
+
+.btn-ghost:focus-visible {
+  outline: none;
+  box-shadow: var(--uc-focus-ring);
+}
+
+// -- Sidebar -------------------------------------------------------------------
+
+.grid-inverse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  gap: var(--uc-s-7);
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: calc(3.25rem + var(--uc-s-6));
+  padding-left: var(--uc-s-6);
+  border-left: 1px solid var(--uc-rule);
+}
+
+.sidebar_inner {
+  &::before {
+    display: none;
+  }
+}
+
+// Widget titles (h2.widget-title) — sidebar section labels like "Featured Posts"
+// Override _components.sass: 8px left border + gray bg + bold + 1.4rem
+h2.widget-title,
+.widget-title {
+  font-family: var(--uc-font-ui) !important;
+  font-size: var(--uc-fs-xs) !important;   // 0.75rem — compact label
+  font-weight: var(--uc-w-sem) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--uc-mute) !important;
+  background: none !important;
+  border-left: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: var(--uc-s-6) 0 var(--uc-s-3) !important;
+  line-height: var(--uc-lh-normal) !important;
+}
+
+.sidebar_inner h3 {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  font-weight: var(--uc-w-sem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--uc-mute);
+  margin-bottom: var(--uc-s-3);
+}
+
+.sidebar_inner ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--uc-s-4);
+}
+
+.sidebar_inner ul li {
+  border-bottom: 1px solid var(--uc-rule);
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar_inner ul li:last-child {
+  border-bottom: none;
+}
+
+.sidebar_inner a,
+.sidebar_inner .nav-link {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  color: var(--uc-ink-2);
+  text-decoration: none;
+  display: block;
+  padding: var(--uc-s-2) 0;
+  transition: color var(--uc-dur-1) var(--uc-ease);
+  line-height: var(--uc-lh-snug);
+}
+
+.sidebar_inner a:hover,
+.sidebar_inner .nav-link:hover {
+  color: var(--uc-accent);
+  text-decoration: none;
+}
+
+// -- TOC (tocbot) --------------------------------------------------------------
+
+.sticky-toc {
+  position: sticky !important;
+  top: calc(3.25rem + var(--uc-s-6)) !important;
+  display: block !important;   // _toc.scss hides by default; show in sidebar always
+  max-width: none !important;
+  z-index: auto !important;
+}
+
+.js-toc,
+.toc {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  line-height: var(--uc-lh-normal);
+}
+
+.toc-list,
+.toc-list-item {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+// tocbot injects a ::before pseudo-element (grey bar / green active) via tocbot.css.
+// We kill it and use our own border-left indicator instead.
+.toc-link::before,
+.is-active-link::before {
+  display: none !important;
+  content: none !important;
+}
+
+.toc-link {
+  color: var(--uc-mute) !important;
+  text-decoration: none;
+  display: block;
+  padding: var(--uc-s-1) 0;
+  border-left: 2px solid var(--uc-rule);
+  padding-left: var(--uc-s-4);   // s-4 (1rem) gives comfortable gap between rule and text
+  transition: color var(--uc-dur-1) var(--uc-ease), border-color var(--uc-dur-1) var(--uc-ease);
+}
+
+.toc-link:hover {
+  color: var(--uc-ink-2) !important;
+  border-left-color: var(--uc-rule-strong) !important;
+}
+
+.is-active-link,
+.is-active-link.toc-link {
+  color: var(--uc-ink-2) !important;
+  font-weight: var(--uc-w-med) !important;
+  border-left-color: var(--uc-accent) !important;
+}
+
+// -- Footer --------------------------------------------------------------------
+
+.footer {
+  background: var(--uc-paper-2);
+  border-top: 1px solid var(--uc-rule);
+  margin-top: auto;
+}
+
+.footer_inner {
+  max-width: var(--uc-content-w);
+  margin: 0 auto;
+  padding: var(--uc-s-6) var(--uc-gutter);
+  display: flex;
+  align-items: center;
+  gap: var(--uc-s-4);
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  color: var(--uc-mute);
+}
+
+.footer_inner a {
+  color: var(--uc-mute);
+  text-decoration: none;
+  transition: color var(--uc-dur-1) var(--uc-ease);
+}
+
+.footer_inner a:hover {
+  color: var(--uc-ink-2);
+}
+
+.footer_inner .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  opacity: 0.4;
+}
+
+// -- Follow / social icons -----------------------------------------------------
+
+.follow {
+  display: flex;
+  align-items: center;
+  gap: var(--uc-s-2);
+}
+
+.follow a,
+.follow_item {
+  color: var(--uc-mute);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: color var(--uc-dur-1) var(--uc-ease);
+}
+
+.follow a:hover,
+.follow_item:hover {
+  color: var(--uc-ink-2);
+}
+
+.follow svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+// -- Share bar -----------------------------------------------------------------
+
+.share {
+  display: flex;
+  gap: var(--uc-s-3);
+  margin: var(--uc-s-5) 0;
+  padding: var(--uc-s-4) 0;
+  border-top: 1px solid var(--uc-rule);
+  border-bottom: 1px solid var(--uc-rule);
+}
+
+.share a {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  color: var(--uc-mute);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uc-s-1);
+  padding: var(--uc-s-1) var(--uc-s-3);
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r);
+  transition: border-color var(--uc-dur-1) var(--uc-ease), color var(--uc-dur-1) var(--uc-ease);
+}
+
+.share a:hover {
+  border-color: var(--uc-rule-strong);
+  color: var(--uc-ink-2);
+}
+
+// -- Subscriber form -----------------------------------------------------------
+
+.subscriber-form-wrap {
+  border-top: 1px solid var(--uc-rule);
+  padding-top: var(--uc-s-6);
+  margin-top: var(--uc-s-7);
+}
+
+.subscriber-form,
+.subscriber_form {
+  border: 1px solid var(--uc-rule) !important;
+  border-radius: var(--uc-r-lg) !important;
+  padding: var(--uc-s-6) !important;
+  background: var(--uc-paper-2) !important;
+  margin-top: var(--uc-s-6) !important;
+}
+
+.subscriber-form input,
+.subscriber_form input {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-base);
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r);
+  padding: var(--uc-s-2) var(--uc-s-4);
+  background: var(--uc-paper);
+  color: var(--uc-ink);
+}
+
+.subscriber-form input:focus,
+.subscriber_form input:focus {
+  outline: none;
+  border-color: var(--uc-rule-strong);
+  box-shadow: var(--uc-focus-ring);
+}
+
+.subscriber-form button,
+.subscriber_form button {
+  font-family: var(--uc-font-ui);
+  font-weight: var(--uc-w-sem);
+  background: var(--uc-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--uc-r);
+  padding: var(--uc-s-2) var(--uc-s-5);
+  cursor: pointer;
+  transition: background var(--uc-dur-1) var(--uc-ease);
+}
+
+.subscriber-form button:hover,
+.subscriber_form button:hover {
+  background: var(--uc-accent-hover);
+}
+
+// -- Chroma overrides (beat _custom.scss from _syntax.sass) -------------------
+
+.chroma {
+  background: var(--uc-paper-3);
+  color: var(--uc-syn-fg);
+  font-family: var(--uc-font-mono);
+  font-size: 14px;
+}
+
+.chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+.chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; width: auto; overflow: auto; display: block; }
+.chroma .hl { display: block; width: 100%; background-color: rgba(184, 67, 26, 0.08); }
+.chroma .lnt { margin-right: 0.4em; padding: 0 0.4em; color: var(--uc-syn-mute); }
+.chroma .ln  { margin-right: 0.4em; padding: 0 0.4em; color: var(--uc-syn-mute); }
+
+// Error
+.chroma .err { color: var(--uc-syn-error); }
+
+// Keywords - purple
+.chroma .k   { color: var(--uc-syn-keyword); font-weight: 500; }
+.chroma .kc  { color: var(--uc-syn-keyword); }
+.chroma .kd  { color: var(--uc-syn-keyword); }
+.chroma .kn  { color: var(--uc-syn-keyword); }
+.chroma .kp  { color: var(--uc-syn-keyword); }
+.chroma .kr  { color: var(--uc-syn-keyword); }
+.chroma .kt  { color: var(--uc-syn-keyword); }
+
+// Names - body color
+.chroma .n   { color: var(--uc-syn-fg); }
+.chroma .nb  { color: var(--uc-syn-fg); }
+.chroma .bp  { color: var(--uc-syn-fg); }
+.chroma .nv  { color: var(--uc-syn-fg); }
+.chroma .vc  { color: var(--uc-syn-fg); }
+.chroma .vg  { color: var(--uc-syn-fg); }
+.chroma .vi  { color: var(--uc-syn-fg); }
+.chroma .vm  { color: var(--uc-syn-fg); }
+.chroma .ni  { color: var(--uc-syn-fg); }
+.chroma .nl  { color: var(--uc-syn-fg); }
+.chroma .fm  { color: var(--uc-syn-fg); }
+.chroma .nn  { color: var(--uc-syn-fg); }
+.chroma .py  { color: var(--uc-syn-fg); }
+
+// Functions, classes - steel blue
+.chroma .na  { color: var(--uc-syn-type); }
+.chroma .nc  { color: var(--uc-syn-name); }
+.chroma .nd  { color: var(--uc-syn-type); font-weight: 500; }
+.chroma .ne  { color: var(--uc-syn-type); }
+.chroma .nf  { color: var(--uc-syn-name); }
+.chroma .nx  { color: var(--uc-syn-name); }
+.chroma .nt  { color: var(--uc-syn-type); }
+
+// Constants
+.chroma .no  { color: var(--uc-syn-number); }
+
+// Strings - olive
+.chroma .s   { color: var(--uc-syn-string); }
+.chroma .sa  { color: var(--uc-syn-string); }
+.chroma .sb  { color: var(--uc-syn-string); }
+.chroma .sc  { color: var(--uc-syn-string); }
+.chroma .dl  { color: var(--uc-syn-string); }
+.chroma .sd  { color: var(--uc-syn-string); }
+.chroma .s2  { color: var(--uc-syn-string); }
+.chroma .se  { color: var(--uc-syn-keyword); }
+.chroma .sh  { color: var(--uc-syn-string); }
+.chroma .si  { color: var(--uc-syn-string); }
+.chroma .sx  { color: var(--uc-syn-string); }
+.chroma .sr  { color: var(--uc-syn-string); }
+.chroma .s1  { color: var(--uc-syn-string); }
+.chroma .ss  { color: var(--uc-syn-string); }
+
+// Numbers - rust
+.chroma .m   { color: var(--uc-syn-number); }
+.chroma .mb  { color: var(--uc-syn-number); }
+.chroma .mf  { color: var(--uc-syn-number); }
+.chroma .mh  { color: var(--uc-syn-number); }
+.chroma .mi  { color: var(--uc-syn-number); }
+.chroma .il  { color: var(--uc-syn-number); }
+.chroma .mo  { color: var(--uc-syn-number); }
+
+// Literals
+.chroma .l   { color: var(--uc-syn-string); }
+.chroma .ld  { color: var(--uc-syn-string); }
+
+// Operators
+.chroma .o   { color: var(--uc-syn-keyword); }
+.chroma .ow  { color: var(--uc-syn-keyword); font-weight: 500; }
+
+// Punctuation
+.chroma .p   { color: var(--uc-syn-fg); }
+
+// Comments - muted, italic
+.chroma .c   { color: var(--uc-syn-mute); font-style: italic; }
+.chroma .ch  { color: var(--uc-syn-mute); font-style: italic; }
+.chroma .cm  { color: var(--uc-syn-mute); font-style: italic; }
+.chroma .c1  { color: var(--uc-syn-mute); font-style: italic; }
+.chroma .cs  { color: var(--uc-syn-mute); font-style: italic; }
+.chroma .cp  { color: var(--uc-syn-mute); font-style: italic; }
+.chroma .cpf { color: var(--uc-syn-mute); font-style: italic; }
+
+// Generic
+.chroma .ge  { font-style: italic; }
+.chroma .gs  { font-weight: bold; }
+.chroma .gd  { color: var(--uc-syn-error); }
+.chroma .gi  { color: var(--uc-syn-string); }
+.chroma .go  { color: var(--uc-mute); }
+.chroma .gp  { color: var(--uc-mute); }
+.chroma .gu  { color: var(--uc-syn-type); font-weight: 500; }
+.chroma .gh  { color: var(--uc-syn-type); font-weight: 500; }
+.chroma .gr  { color: var(--uc-syn-error); }
+.chroma .gt  { color: var(--uc-syn-error); }
+.chroma .w   { color: var(--uc-mute); }
+
+// -- Inline code reset (override old .noClass rule) ----------------------------
+
+code.noClass,
+.noClass {
+  color: var(--uc-syn-number);
+  display: inline;
+  font-family: var(--uc-font-mono);
+  font-size: 0.875em;
+  background: var(--uc-paper-3);
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r-sm);
+  padding: 0.1em 0.35em;
+  line-break: auto;
+}
+
+// Reset block code - remove inline code styles inside pre/highlight
+pre code,
+.highlight code,
+.highlight_wrap code {
+  font-family: var(--uc-font-mono);
+  font-size: 14px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+  display: block;
+}
+
+// -- Highlight wrapper overrides -----------------------------------------------
+
+.highlight_wrap {
+  background: var(--uc-paper-3) !important;
+  border: 1px solid var(--uc-rule) !important;
+  border-radius: var(--uc-r) !important;
+  margin: var(--uc-s-6) 0 !important;
+  padding: 0 !important;
+}
+
+.highlight_wrap .highlight pre,
+.highlight pre {
+  background: var(--uc-paper-3) !important;
+  color: var(--uc-syn-fg) !important;
+  border-radius: 0 0 var(--uc-r) var(--uc-r) !important;
+  padding: var(--uc-s-7) var(--uc-s-5) var(--uc-s-5) !important;
+}
+
+// Panel icon SVGs — these are fill-based (Illustrator export), NOT stroke-based.
+// fill: currentColor inherits from the parent .panel_icon color token.
+// --uc-ink-2 auto-switches: #2b2a26 (light) / #e8e4d6 (dark).
+.panel_icon {
+  color: var(--uc-ink-2) !important;
+}
+
+.panel_icon svg {
+  fill: currentColor !important;
+  stroke: none !important;
+  width: 1rem !important;
+  height: 1rem !important;
+  display: block;
+}
+
+.panel_icon:hover {
+  color: var(--uc-ink) !important;
+}
+
+// Code block panel (copy / wrap toggle)
+// Light mode: use --uc-paper (lightest surface, clearly above --uc-paper-3 code bg)
+// Dark mode: --uc-paper-2 is DARKER than --uc-paper-3 (the scale flips), so we use a
+// semi-transparent white lift + shadow instead of a background color.
+.panel_box {
+  background: var(--uc-paper) !important;
+  border: 1px solid var(--uc-rule-strong) !important;
+  border-radius: var(--uc-r) !important;
+  top: var(--uc-s-2) !important;
+  right: var(--uc-s-3) !important;
+  padding: var(--uc-s-1) var(--uc-s-3) !important;
+  box-shadow: var(--uc-shadow-2) !important;
+}
+
+// Dark mode overrides — elevate via white overlay + shadow, not background color
+html[data-mode="dim"] .panel_box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode="lit"]) .panel_box {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+  }
+}
+
+// -- Mode toggle (light/dark) --------------------------------------------------
+
+.color_choice {
+  background: var(--uc-paper-2) !important;
+  border: 1px solid var(--uc-rule) !important;
+  border-radius: var(--uc-r-pill) !important;
+  cursor: pointer;
+}
+
+// -- Related posts -------------------------------------------------------------
+
+.related_content {
+  margin-top: var(--uc-s-7);
+  padding-top: var(--uc-s-5);
+  border-top: 1px solid var(--uc-rule);
+}
+
+.related_content h3 {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+  font-weight: var(--uc-w-sem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--uc-mute);
+  margin-bottom: var(--uc-s-4);
+}
+
+.related_content a {
+  font-family: var(--uc-font-ui);
+  font-weight: var(--uc-w-med);
+  color: var(--uc-ink-2);
+  text-decoration: none;
+}
+
+.related_content a:hover {
+  color: var(--uc-accent);
+}
+
+// -- Search page ---------------------------------------------------------------
+
+#search-input {
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-base);
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r);
+  padding: var(--uc-s-3) var(--uc-s-4);
+  background: var(--uc-paper);
+  color: var(--uc-ink);
+  width: 100%;
+  max-width: 32rem;
+}
+
+#search-input:focus {
+  outline: none;
+  border-color: var(--uc-rule-strong);
+  box-shadow: var(--uc-focus-ring);
+}
+
+// -- Note pages ----------------------------------------------------------------
+
+.note-pages .note-item,
+.note_item {
+  display: flex;
+  gap: var(--uc-s-4);
+  align-items: baseline;
+  padding: var(--uc-s-3) 0;
+  border-bottom: 1px solid var(--uc-rule);
+  font-family: var(--uc-font-ui);
+}
+
+.note_date {
+  font-size: var(--uc-fs-sm);
+  color: var(--uc-mute);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.note_title {
+  font-weight: var(--uc-w-med);
+  color: var(--uc-ink-2);
+}
+
+.note_title a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.note_title a:hover {
+  color: var(--uc-accent);
+}
+
+// -- Cards shortcode -----------------------------------------------------------
+
+.card {
+  background: var(--uc-paper);
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r-lg);
+  padding: var(--uc-s-5);
+  box-shadow: var(--uc-shadow-1);
+  transition: border-color var(--uc-dur-2) var(--uc-ease), box-shadow var(--uc-dur-2) var(--uc-ease);
+}
+
+.card:hover {
+  border-color: var(--uc-rule-strong);
+  box-shadow: var(--uc-shadow-2);
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--uc-s-4);
+  margin: var(--uc-s-5) 0;
+}
+
+// -- Quote shortcode -----------------------------------------------------------
+
+.quote {
+  margin: var(--uc-s-6) 0;
+  padding: var(--uc-s-5);
+  border-left: 3px solid var(--uc-accent);
+  background: var(--uc-paper-2);
+  border-radius: 0 var(--uc-r) var(--uc-r) 0;
+}
+
+// -- Pagination ----------------------------------------------------------------
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uc-s-2);
+  padding: var(--uc-s-6) 0;
+  font-family: var(--uc-font-ui);
+  font-size: var(--uc-fs-sm);
+}
+
+.page-link,
+.pagination a {
+  color: var(--uc-mute);
+  text-decoration: none;
+  padding: var(--uc-s-1) var(--uc-s-3);
+  border: 1px solid var(--uc-rule);
+  border-radius: var(--uc-r);
+  transition: border-color var(--uc-dur-1) var(--uc-ease), color var(--uc-dur-1) var(--uc-ease);
+}
+
+.page-link:hover,
+.pagination a:hover {
+  border-color: var(--uc-rule-strong);
+  color: var(--uc-ink-2);
+}
+
+.page-item.active .page-link {
+  background: var(--uc-accent);
+  border-color: var(--uc-accent);
+  color: #fff;
+}
+
+// -- Mobile nav overrides ------------------------------------------------------
+
+@media (max-width: 768px) {
+  body {
+    padding-right: 0;
+  }
+
+  .nav_body {
+    position: fixed;
+    top: 3.25rem;
+    right: 0;
+    bottom: 0;
+    width: 80vw;
+    max-width: 20rem;
+    background: var(--uc-paper);
+    border-left: 1px solid var(--uc-rule);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--uc-s-5);
+    transform: translateX(100%);
+    transition: transform var(--uc-dur-3) var(--uc-ease);
+    z-index: 98;
+    overflow-y: auto;
+  }
+
+  .nav_body_open {
+    transform: translateX(0);
+  }
+
+  .nav_body_right {
+    right: 0;
+    left: auto;
+    border-left: 1px solid var(--uc-rule);
+    border-right: none;
+    transform: translateX(100%);
+  }
+
+  .nav_body_right.nav_body_open,
+  .nav_body_open.nav_body_right {
+    transform: translateX(0);
+  }
+
+  .nav_item {
+    padding: var(--uc-s-3) 0;
+    font-size: var(--uc-fs-base);
+    width: 100%;
+  }
+
+  .grid-inverse {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--uc-rule);
+    padding-top: var(--uc-s-5);
+    margin-top: var(--uc-s-5);
+  }
+
+  .post_content,
+  .js-toc-content {
+    max-width: 100%;
+  }
+
+  .content.grid-inverse,
+  .content.without-toc {
+    padding: var(--uc-s-5) var(--uc-gutter);
+  }
+}
+
+// -- Large screen layout fix ---------------------------------------------------
 
 @media (min-width: 768px) {
-    body {
-        padding-right: 2rem;
-    }
+  body {
+    padding-right: 0;
+  }
+
+  .content.type-post {
+    max-width: var(--uc-content-w);
+  }
+}
+
+// -- Dark mode refinements -----------------------------------------------------
+// CSS variables auto-switch via html[data-mode="dim"] in _variables.sass
+// No additional overrides needed since all components use var(--uc-*) tokens
+
+// -- Top-level dark mode fix (no nesting needed since vars auto-switch) ---------
+
+html[data-mode="dim"] .nav_header {
+  background: var(--uc-paper);
+  border-bottom-color: var(--uc-rule);
+}
+
+html[data-mode="dim"] body {
+  background: var(--uc-paper);
+  color: var(--uc-ink);
 }

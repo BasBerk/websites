@@ -1,0 +1,21 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Shadow / elevation</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:32px 24px; background: var(--uc-paper); font-family: var(--uc-font-ui); }
+  h4 { margin: 0 0 18px; font-size: 12px; color: var(--uc-mute); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .card { background: #fbfaf7; border: 1px solid #e6e3da; border-radius: 10px; padding: 16px 18px; min-height: 60px; }
+  .l1 { box-shadow: 0 1px 0 0 rgba(20,18,12,.04), 0 1px 2px rgba(20,18,12,.05); }
+  .l2 { box-shadow: 0 1px 0 0 rgba(20,18,12,.04), 0 4px 12px rgba(20,18,12,.06); }
+  .l3 { box-shadow: 0 8px 28px rgba(20,18,12,.08), 0 2px 4px rgba(20,18,12,.04); }
+  .name { font-family: var(--uc-font-mono); font-size: 12px; color: var(--uc-ink); }
+  .desc { font-size: 12px; color: var(--uc-mute); margin-top: 4px; }
+</style></head><body>
+<h4>Elevation — three steps, warm-tinted</h4>
+<div class="row">
+  <div class="card l1"><div class="name">--uc-shadow-1</div><div class="desc">resting · cards, dropdowns</div></div>
+  <div class="card l2"><div class="name">--uc-shadow-2</div><div class="desc">hovered · open menu</div></div>
+  <div class="card l3"><div class="name">--uc-shadow-3</div><div class="desc">modal · command palette</div></div>
+</div>
+</body></html>

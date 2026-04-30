@@ -1,14 +1,17 @@
 $font-path: '../fonts'
 $icons: '../icons/'
 $images: '../images/'
-$light: #fff
-$haze: #ff6f00
-$xhaze: darken($haze, 5%)
-$bg: #010c12
-$theme: #ff6f00
 
-@mixin  content()
-  --maxWidth: 1440px
+// SASS variable stubs - kept for compatibility with _components.sass
+// Values mapped to UC design tokens
+$light: #fbfaf7
+$haze: #ecebe4
+$xhaze: #e6e3da
+$bg: #fbfaf7
+$theme: #b8431a
+
+@mixin content()
+  --maxWidth: 1080px
   max-width: var(--maxWidth)
   margin-left: auto
   margin-right: auto
@@ -18,96 +21,220 @@ $theme: #ff6f00
   margin: $margin auto
   @content
 
-@mixin shadow($opacity: 0.24)
-  box-shadow: 0 0 3rem rgba(0,0,0,$opacity)
+@mixin shadow($opacity: 0.06)
+  box-shadow: 0 1px 0 0 rgba(20, 18, 12, 0.04), 0 4px 12px rgba(20, 18, 12, $opacity)
   &:hover
-    box-shadow: 0 0 5rem rgba(0,0,0, (1.5 * $opacity))
+    box-shadow: 0 8px 28px rgba(20, 18, 12, 0.08), 0 2px 4px rgba(20, 18, 12, 0.04)
 
+// Under CTRL Design Tokens
 html
+  // Neutral scale - warm, paper-like
+  --uc-paper:        #fbfaf7
+  --uc-paper-2:      #f4f2ec
+  --uc-paper-3:      #ecebe4
+  --uc-rule:         #e6e3da
+  --uc-rule-strong:  #cfcbbe
+  --uc-mute:         #6b6a63
+  --uc-ink-2:        #2b2a26
+  --uc-ink:          #15140f
+
+  // Dark mode palette (static values)
+  --uc-dark-paper:    #14130f
+  --uc-dark-paper-2:  #1c1b16
+  --uc-dark-paper-3:  #23211a
+  --uc-dark-rule:     #2c2a23
+  --uc-dark-mute:     #9c998c
+  --uc-dark-ink-2:    #e8e4d6
+  --uc-dark-ink:      #f3efe2
+
+  // Accent - rust, used sparingly
+  --uc-accent:        #b8431a
+  --uc-accent-hover:  #8f3413
+  --uc-accent-mark:   #ffe7c2
+  --uc-accent-soft:   #f5e3d6
+
+  // Semantic state colors
+  --uc-info:          #2f6f99
+  --uc-info-soft:     #e2eef6
+  --uc-success:       #2f7d44
+  --uc-success-soft:  #e2f0e6
+  --uc-warn:          #946400
+  --uc-warn-soft:     #f7ecd0
+  --uc-danger:        #a8341e
+  --uc-danger-soft:   #f5dcd5
+
+  // Code syntax tokens - light mode
+  --uc-syn-bg:        #f4f2ec
+  --uc-syn-fg:        #2b2a26
+  --uc-syn-mute:      #8a8779
+  --uc-syn-keyword:   #8a3a73
+  --uc-syn-string:    #5e6f1c
+  --uc-syn-number:    #b8431a
+  --uc-syn-name:      #2a5d8c
+  --uc-syn-type:      #6a4a13
+  --uc-syn-error:     #a8341e
+
+  // Code syntax tokens - dark mode (static)
+  --uc-syn-dark-bg:        #1c1b16
+  --uc-syn-dark-fg:        #e8e4d6
+  --uc-syn-dark-mute:      #6f6c5e
+  --uc-syn-dark-keyword:   #d28abf
+  --uc-syn-dark-string:    #c8d68a
+  --uc-syn-dark-number:    #e89972
+  --uc-syn-dark-name:      #8fb8e0
+  --uc-syn-dark-type:      #d6b97b
+
+  // Type families
+  --uc-font-ui:      'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif
+  --uc-font-body:    'Source Serif 4', 'Iowan Old Style', 'Charter', 'Georgia', serif
+  --uc-font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace
+  --uc-font-display: 'Inter Tight', ui-sans-serif, system-ui, sans-serif
+
+  // Type scale - minor third (1.200), 16px base
+  --uc-fs-xs:      0.75rem
+  --uc-fs-sm:      0.875rem
+  --uc-fs-base:    1rem
+  --uc-fs-body:    1.125rem
+  --uc-fs-lg:      1.25rem
+  --uc-fs-h4:      1.375rem
+  --uc-fs-h3:      1.625rem
+  --uc-fs-h2:      2rem
+  --uc-fs-h1:      2.625rem
+  --uc-fs-display: 3.75rem
+
+  // Line heights
+  --uc-lh-tight:  1.15
+  --uc-lh-snug:   1.3
+  --uc-lh-normal: 1.55
+  --uc-lh-prose:  1.7
+  --uc-lh-mono:   1.65
+
+  // Font weights
+  --uc-w-reg:  400
+  --uc-w-med:  500
+  --uc-w-sem:  600
+  --uc-w-bold: 700
+
+  // Spacing - 4px ladder
+  --uc-s-1: 0.25rem
+  --uc-s-2: 0.5rem
+  --uc-s-3: 0.75rem
+  --uc-s-4: 1rem
+  --uc-s-5: 1.5rem
+  --uc-s-6: 2rem
+  --uc-s-7: 3rem
+  --uc-s-8: 4rem
+  --uc-s-9: 6rem
+
+  // Radii
+  --uc-r-sm:   3px
+  --uc-r:      6px
+  --uc-r-lg:   10px
+  --uc-r-pill: 999px
+
+  // Shadows - warm-tinted
+  --uc-shadow-1: 0 1px 0 0 rgba(20, 18, 12, 0.04), 0 1px 2px rgba(20, 18, 12, 0.05)
+  --uc-shadow-2: 0 1px 0 0 rgba(20, 18, 12, 0.04), 0 4px 12px rgba(20, 18, 12, 0.06)
+  --uc-shadow-3: 0 8px 28px rgba(20, 18, 12, 0.08), 0 2px 4px rgba(20, 18, 12, 0.04)
+  --uc-focus-ring: 0 0 0 3px rgba(184, 67, 26, 0.25)
+
+  // Layout
+  --uc-measure:   68ch
+  --uc-content-w: 1080px
+  --uc-gutter:    1.5rem
+
+  // Motion
+  --uc-ease:    cubic-bezier(0.2, 0, 0, 1)
+  --uc-ease-in: cubic-bezier(0.4, 0, 1, 1)
+  --uc-dur-1:   120ms
+  --uc-dur-2:   200ms
+  --uc-dur-3:   320ms
+
+  // Required by index.js toggle logic
   --color-mode: 'lit'
-  --light: #fff
-  --dark: #000
-  --bg: #010c12
-  --haze: #f2f2f2
-  --gray: #020202
-  --accent: var(--gray)
-  --text: #363636
-  --header-text: var(--dark)
-  --font: 'Roboto Slab', sans-serif
-  --theme: rgb(219, 97, 4)
-  --ease: cubic-bezier(.19,1,.22,1)
-  --code-bg: #888
-  --table-bg: var(--light)
-  --table-haze: var(--haze)
-  --table-border: #dedede
-  --footer-bg: var(--haze)
-  --shadow: rgba(0,0,0,0.12)
-  --translucent: rgba(0,0,0,0.05)
-  --translucent-light: rgba(255,255,255,0.05)
-  --post-bg: var(--light)
-  --choice-bg: var(--haze)
-  --ease: cubic-bezier(0.39, 0.575, 0.565, 1)
-  --easing: cubic-bezier(.19,1,.22,1)
-  &.page
-    --choice-bg: var(--light)
-  @mixin darkmode
+
+  // Legacy variable aliases (used by existing templates / SASS)
+  --font:              var(--uc-font-body)
+  --text:              var(--uc-ink)
+  --header-text:       var(--uc-ink-2)
+  --choice-bg:         var(--uc-paper)
+  --post-bg:           var(--uc-paper)
+  --ease:              var(--uc-ease)
+  --easing:            var(--uc-ease)
+  --translucent:       rgba(20, 18, 12, 0.05)
+  --translucent-light: rgba(20, 18, 12, 0.05)
+  --theme:             var(--uc-accent)
+  --code-bg:           var(--uc-paper-2)
+  --table-bg:          var(--uc-paper)
+  --table-haze:        var(--uc-paper-2)
+  --table-border:      var(--uc-rule)
+  --footer-bg:         var(--uc-paper-2)
+  --shadow:            rgba(20, 18, 12, 0.06)
+  --bg:                var(--uc-paper)
+  --light:             var(--uc-paper)
+  --dark:              var(--uc-ink)
+  --haze:              var(--uc-paper-3)
+  --accent:            var(--uc-accent)
+  --bubble:            var(--uc-accent)
+
+// Dark mode - explicit data attribute
+
+html[data-mode="dim"]
+  --color-mode: 'dim'
+  --uc-paper:       #14130f
+  --uc-paper-2:     #1c1b16
+  --uc-paper-3:     #23211a
+  --uc-rule:        #2c2a23
+  --uc-mute:        #9c998c
+  --uc-ink-2:       #e8e4d6
+  --uc-ink:         #f3efe2
+  --uc-syn-bg:      #1c1b16
+  --uc-syn-fg:      #e8e4d6
+  --uc-syn-mute:    #6f6c5e
+  --uc-syn-keyword: #d28abf
+  --uc-syn-string:  #c8d68a
+  --uc-syn-number:  #e89972
+  --uc-syn-name:    #8fb8e0
+  --uc-syn-type:    #d6b97b
+  // Legacy aliases
+  --choice-bg:    #14130f
+  --text:         #f3efe2
+  --header-text:  #e8e4d6
+  --post-bg:      #14130f
+  --footer-bg:    #1c1b16
+  --table-bg:     #14130f
+  --table-haze:   #1c1b16
+  --table-border: #2c2a23
+  --code-bg:      #1c1b16
+  --bg:           #14130f
+
+// Dark mode - system preference
+
+@media (prefers-color-scheme: dark)
+  html:not([data-mode="lit"])
     --color-mode: 'dim'
-    --text: #c4cdd5
-    --accent: var(--bubble)
-    --choice-bg: var(--bg)
-    --code-bg: var(--translucent-light)
-    --header-text: var(--light)
-    --table-bg: var(--code-bg)
-    --table-haze: rgba(255,255,255,0.1)
-    --table-border: var(--code-bg)
-    --footer-bg: var(--bg)
-    --post-bg: var(--translucent-light)
-    *
-      box-shadow: none !important
-
-  &[data-mode="dim"]
-    @include darkmode
-    blockquote
-      background: var(--translucent-light)
-      border-color: var(--translucent-light)
-      color: #dedede
-    svg.icon
-      fill: var(--light)
-    .icon
-      img
-        background: none
-      svg
-        fill: #fafafa
-    .sidebar
-      &_inner
-        &::before
-          display: none
-    .color
-      &_choice
-        &::after
-          background-image: url("#{$images}night-moon.jpg")
-          transform: translateX(1.4rem)
-
-  @media (prefers-color-scheme: dark)
-
-    &:not([data-mode="lit"])
-      @include darkmode
-      blockquote
-        background: var(--translucent-light)
-        color: #dedede
-      svg.icon
-        fill: var(--light)
-      .icon
-        img
-          background: none
-        svg
-          fill: #fafafa
-      .sidebar
-        &_inner
-          &::before
-            display: none
-      .color
-        &_choice
-          &::after
-            background-image: url("#{$images}night-moon.jpg")
-            transform: translateX(1.4rem)
+    --uc-paper:       #14130f
+    --uc-paper-2:     #1c1b16
+    --uc-paper-3:     #23211a
+    --uc-rule:        #2c2a23
+    --uc-mute:        #9c998c
+    --uc-ink-2:       #e8e4d6
+    --uc-ink:         #f3efe2
+    --uc-syn-bg:      #1c1b16
+    --uc-syn-fg:      #e8e4d6
+    --uc-syn-mute:    #6f6c5e
+    --uc-syn-keyword: #d28abf
+    --uc-syn-string:  #c8d68a
+    --uc-syn-number:  #e89972
+    --uc-syn-name:    #8fb8e0
+    --uc-syn-type:    #d6b97b
+    --choice-bg:    #14130f
+    --text:         #f3efe2
+    --header-text:  #e8e4d6
+    --post-bg:      #14130f
+    --footer-bg:    #1c1b16
+    --table-bg:     #14130f
+    --table-haze:   #1c1b16
+    --table-border: #2c2a23
+    --code-bg:      #1c1b16
+    --bg:           #14130f
