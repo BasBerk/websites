@@ -1,0 +1,23 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Callout / admonition</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--uc-paper); font-family: var(--uc-font-ui); display:flex; flex-direction:column; gap: 12px; }
+  .adm { display:flex; gap: 12px; padding: 14px 16px; border-radius: 6px; border: 1px solid; align-items: flex-start; font-family: var(--uc-font-body); font-size: 16px; line-height: 1.55; color: var(--uc-ink); }
+  .adm svg { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+  .adm .body strong { font-family: var(--uc-font-ui); font-weight: 600; display:block; margin-bottom: 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .adm code { font-family: var(--uc-font-mono); font-size: 13px; background: rgba(0,0,0,.05); padding: 1px 5px; border-radius: 3px; }
+  .info   { background:#e2eef6; border-color:#b9d3e3; color:#15140f; } .info svg { color:#2f6f99 }
+  .ok     { background:#e2f0e6; border-color:#b9d6c2; } .ok svg   { color:#2f7d44 }
+  .warn   { background:#f7ecd0; border-color:#dcc28b; } .warn svg { color:#946400 }
+  .danger { background:#f5dcd5; border-color:#d9a99c; } .danger svg { color:#a8341e }
+</style></head><body>
+<div class="adm warn">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  <div class="body"><strong>Pro tip</strong>You can pin Bicep public-registry modules with <code>br/public:network/virtual-network:0.5.2</code> — the version pin is non-negotiable in CI.</div>
+</div>
+<div class="adm info">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+  <div class="body"><strong>Note</strong>Deployment stacks are GA at subscription, RG, and management-group scope as of <code>2024-03-01</code> API.</div>
+</div>
+</body></html>

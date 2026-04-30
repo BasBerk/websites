@@ -1,0 +1,29 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--uc-paper); font-family: var(--uc-font-ui); display:flex; flex-direction:column; gap: 20px; }
+  h4 { margin: 0; font-size: 12px; color: var(--uc-mute); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .row { display:flex; gap: 12px; flex-wrap: wrap; align-items:center; }
+  .lbl { font-size: 12px; color: var(--uc-mute); width: 80px; font-family: var(--uc-font-mono); }
+</style></head><body>
+<h4>Buttons</h4>
+<div class="row"><span class="lbl">primary</span>
+  <button class="uc-btn uc-btn--primary">Publish post</button>
+  <button class="uc-btn uc-btn--primary" style="background:#2b2a26;border-color:#2b2a26">Hover</button>
+  <button class="uc-btn uc-btn--primary" disabled style="opacity:.5;cursor:not-allowed">Disabled</button>
+</div>
+<div class="row"><span class="lbl">secondary</span>
+  <button class="uc-btn">Save draft</button>
+  <button class="uc-btn" style="background:#f4f2ec;border-color:#2b2a26">Hover</button>
+  <button class="uc-btn" style="box-shadow:0 0 0 3px rgba(184,67,26,.25)">Focused</button>
+</div>
+<div class="row"><span class="lbl">ghost</span>
+  <button class="uc-btn uc-btn--ghost">Cancel</button>
+  <button class="uc-btn uc-btn--ghost" style="background:#f4f2ec">Hover</button>
+</div>
+<div class="row"><span class="lbl">with icon</span>
+  <button class="uc-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+  <button class="uc-btn uc-btn--primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>Continue</button>
+</div>
+</body></html>

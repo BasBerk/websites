@@ -1,0 +1,23 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Post card</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--uc-paper); font-family: var(--uc-font-ui); }
+  .card { display:grid; grid-template-columns: 1fr 200px; gap: 28px; padding: 20px; background: var(--uc-paper); border: 1px solid var(--uc-rule); border-radius: 10px; box-shadow: 0 1px 0 0 rgba(20,18,12,.04), 0 1px 2px rgba(20,18,12,.05); align-items: center; }
+  .meta { display:flex; gap: 8px; font-size: 12px; color: var(--uc-mute); font-family: var(--uc-font-ui); margin-bottom: 8px; align-items:center; }
+  .meta .dot { color: var(--uc-rule-strong); }
+  h3 { margin: 0 0 8px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; color: var(--uc-ink); line-height: 1.25; font-family: var(--uc-font-ui); }
+  p  { margin: 0 0 12px; font-family: var(--uc-font-body); font-size: 16px; line-height: 1.6; color: var(--uc-ink); }
+  .tags { display:flex; gap: 6px; }
+  .thumb { aspect-ratio: 4/3; background: linear-gradient(135deg,#cfcbbe,#e6e3da); border-radius: 6px; border: 1px solid var(--uc-rule); }
+</style></head><body>
+<article class="card">
+  <div>
+    <div class="meta"><span>Apr 12</span><span class="dot">·</span><span>6 min read</span><span class="dot">·</span><span>Post</span></div>
+    <h3>Linking Azure Deployment Stacks: overcoming ARM size limits</h3>
+    <p>ARM has a hard 4&nbsp;MB ceiling. Deployment stacks let you split <em>and</em> link without losing dependency tracking — here's the pattern, the gotchas, and a working <code class="uc">main.bicep</code>.</p>
+    <div class="tags"><span class="uc-tag">Bicep</span><span class="uc-tag">ARM</span><span class="uc-tag">Azure</span></div>
+  </div>
+  <div class="thumb"></div>
+</article>
+</body></html>

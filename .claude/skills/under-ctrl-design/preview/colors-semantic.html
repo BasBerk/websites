@@ -1,0 +1,28 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Semantic colors</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--uc-paper); font-family: var(--uc-font-ui); display:flex; flex-direction:column; gap: 14px; }
+  h4 { margin: 0; font-size: 12px; color: var(--uc-mute); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .callout { display: flex; gap: 12px; padding: 12px 14px; border-radius: 6px; border: 1px solid; align-items: flex-start; font-size: 14px; line-height: 1.5; }
+  .callout .dot { width: 8px; height: 8px; border-radius: 999px; margin-top: 7px; flex: none; }
+  .callout strong { font-weight: 600; }
+  .callout .body { color: var(--uc-ink); }
+  .info    { background: #e2eef6; border-color: #b9d3e3; }
+  .info .dot { background: #2f6f99; }
+  .ok      { background: #e2f0e6; border-color: #b9d6c2; }
+  .ok .dot { background: #2f7d44; }
+  .warn    { background: #f7ecd0; border-color: #dcc28b; }
+  .warn .dot { background: #946400; }
+  .danger  { background: #f5dcd5; border-color: #d9a99c; }
+  .danger .dot { background: #a8341e; }
+</style></head><body>
+<h4>Semantic state — used in callouts, never on decoration</h4>
+<div class="grid">
+  <div class="callout info"><div class="dot"></div><div class="body"><strong>Note.</strong> Bicep modules can be nested up to 5 levels deep.</div></div>
+  <div class="callout ok"><div class="dot"></div><div class="body"><strong>Done.</strong> Deployment stack <code class="uc">prod-network</code> reconciled.</div></div>
+  <div class="callout warn"><div class="dot"></div><div class="body"><strong>Heads up.</strong> ARM template size approaching the 4&nbsp;MB hard limit.</div></div>
+  <div class="callout danger"><div class="dot"></div><div class="body"><strong>Error.</strong> <code class="uc">DeploymentStackOperation</code> rejected — circular dependency.</div></div>
+</div>
+</body></html>

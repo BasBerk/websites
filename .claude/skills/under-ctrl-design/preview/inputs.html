@@ -1,0 +1,20 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Form inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--uc-paper); font-family: var(--uc-font-ui); display:flex; flex-direction:column; gap: 14px; }
+  h4 { margin: 0; font-size: 12px; color: var(--uc-mute); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  label { display: flex; flex-direction:column; gap: 6px; font-size: 13px; color: var(--uc-ink-2); font-weight: 500; }
+  .help { font-size: 12px; color: var(--uc-mute); font-weight: 400; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  textarea { font-family: var(--uc-font-mono); font-size: 14px; padding: 10px 12px; border:1px solid var(--uc-rule-strong); border-radius: 6px; background: #fbfaf7; resize: vertical; min-height: 60px; }
+</style></head><body>
+<h4>Form inputs</h4>
+<div class="row">
+  <label>Title<input class="uc-input" value="Linking Azure Deployment Stacks" /></label>
+  <label>Slug<input class="uc-input" value="linking-azure-deployment-stacks" style="border-color:#15140f; box-shadow: 0 0 0 3px rgba(184,67,26,.25)" /><span class="help">Focused · ring is rust @ 25%</span></label>
+</div>
+<label>Excerpt
+  <textarea>ARM has a hard 4 MB ceiling. Deployment stacks let us split — and link — without losing dependency tracking.</textarea>
+</label>
+</body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html class="uc"><head><meta charset="utf-8">
+<title>Type — code</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--uc-paper); font-family: var(--uc-font-ui); }
+  .meta { font-family: var(--uc-font-mono); font-size: 11px; color: var(--uc-mute); margin-bottom: 12px; }
+  pre { font-family: var(--uc-font-mono); font-size: 14px; line-height: 1.65; background: #ecebe4; color: #2b2a26; border: 1px solid #e6e3da; border-radius: 6px; padding: 14px 18px; margin: 0; overflow-x: auto; font-feature-settings: "calt","liga","ss01"; tab-size: 2; }
+  .k { color: #8a3a73; } .s { color: #5e6f1c; } .n { color: #b8431a; }
+  .f { color: #2a5d8c; } .t { color: #6a4a13; } .c { color: #8a8779; font-style: italic; }
+</style></head><body>
+<div class="meta">JetBrains Mono · 14/23 · ligatures on (calt, liga, ss01)</div>
+<pre><span class="c">// deploy a deployment stack with managed identity</span>
+<span class="k">resource</span> <span class="f">stack</span> <span class="s">'Microsoft.Resources/deploymentStacks@2024-03-01'</span> = {
+  <span class="t">name</span>:     <span class="s">'prod-network'</span>
+  <span class="t">location</span>: <span class="s">'westeurope'</span>
+  <span class="t">properties</span>: {
+    <span class="t">actionOnUnmanage</span>: { <span class="t">resources</span>: <span class="s">'detach'</span> }
+    <span class="t">denySettings</span>:     { <span class="t">mode</span>: <span class="s">'denyDelete'</span> }
+    <span class="t">parameters</span>:       <span class="n">deploymentParameters</span>
+  }
+}</pre>
+</body></html>
